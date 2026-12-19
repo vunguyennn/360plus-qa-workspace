@@ -1,0 +1,103 @@
+1
+00:00:00,233 --> 00:00:03,167
+Kelly needs to show Sam a loose sign at the gate.
+
+2
+00:00:03,533 --> 00:00:05,867
+Can he see it live in 360° Plus?
+
+3
+00:00:06,600 --> 00:00:09,700
+First, check that Kelly has the app open on her iPhone.
+
+4
+00:00:10,067 --> 00:00:13,167
+If it’s in the background, the command stays queued.
+
+5
+00:00:13,533 --> 00:00:15,400
+On Android, the app can process
+
+6
+00:00:15,400 --> 00:00:16,933
+commands in the background.
+
+7
+00:00:17,633 --> 00:00:21,167
+For this check, select Video Start, Stream Only.
+
+8
+00:00:21,533 --> 00:00:22,933
+Click Send once.
+
+9
+00:00:24,067 --> 00:00:26,167
+In Command Queue, the same row
+
+10
+00:00:26,167 --> 00:00:28,000
+turns green when it’s processed.
+
+11
+00:00:28,367 --> 00:00:31,600
+The ring can still be spinning, so don’t send it again.
+
+12
+00:00:31,967 --> 00:00:34,500
+Wait for the red square to replace the camera.
+
+13
+00:00:35,167 --> 00:00:38,233
+Open Log and read from the oldest entry upward.
+
+14
+00:00:38,633 --> 00:00:41,167
+Find the request ID from Command Queue.
+
+15
+00:00:41,800 --> 00:00:44,233
+Open Collects and look for the Live badge.
+
+16
+00:00:44,567 --> 00:00:46,633
+The picture can take a moment to appear.
+
+17
+00:00:47,000 --> 00:00:48,200
+There it is!
+
+18
+00:00:48,200 --> 00:00:50,433
+The sign is swinging from one bolt.
+
+19
+00:00:51,067 --> 00:00:53,600
+Open Files while the video is still running.
+
+20
+00:00:54,267 --> 00:00:56,200
+Back in Collects, the crosshair
+
+21
+00:00:56,200 --> 00:00:57,967
+controls location tracking.
+
+22
+00:00:58,333 --> 00:01:01,800
+Move one place left and hover over the red square.
+
+23
+00:01:02,167 --> 00:01:05,100
+When the tooltip says Stop Video, click once.
+
+24
+00:01:05,433 --> 00:01:07,633
+Wait for the camera icon to return.
+
+25
+00:01:08,267 --> 00:01:11,800
+Back in Command Queue, look for two processed commands.
+
+26
+00:01:12,133 --> 00:01:15,367
+Video Start and Video Stop each have their own ID.

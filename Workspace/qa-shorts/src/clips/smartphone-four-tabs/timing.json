@@ -1,0 +1,4769 @@
+{
+ "fps": 30,
+ "total": 4204,
+ "scenes": [
+  {
+   "id": "team",
+   "title": "Meet the team",
+   "start": 0,
+   "end": 458,
+   "cues": [
+    {
+     "start": 15,
+     "dur": 89,
+     "file": "c00-00.mp3",
+     "text": "Kelly needs to show Sam a loose sign at the gate.",
+     "words": [
+      {
+       "w": "Kelly",
+       "s": 17,
+       "e": 25,
+       "sent": 0
+      },
+      {
+       "w": "needs",
+       "s": 25,
+       "e": 31,
+       "sent": 0
+      },
+      {
+       "w": "to",
+       "s": 32,
+       "e": 34,
+       "sent": 0
+      },
+      {
+       "w": "show",
+       "s": 34,
+       "e": 45,
+       "sent": 0
+      },
+      {
+       "w": "Sam",
+       "s": 45,
+       "e": 55,
+       "sent": 0
+      },
+      {
+       "w": "a",
+       "s": 58,
+       "e": 60,
+       "sent": 0
+      },
+      {
+       "w": "loose",
+       "s": 60,
+       "e": 68,
+       "sent": 0
+      },
+      {
+       "w": "sign",
+       "s": 69,
+       "e": 78,
+       "sent": 0
+      },
+      {
+       "w": "at",
+       "s": 78,
+       "e": 81,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 81,
+       "e": 82,
+       "sent": 0
+      },
+      {
+       "w": "gate.",
+       "s": 83,
+       "e": 93,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 113,
+     "dur": 72,
+     "file": "c00-01.mp3",
+     "text": "Can he see it live in 360° Plus?",
+     "words": [
+      {
+       "w": "Can",
+       "s": 116,
+       "e": 119,
+       "sent": 0
+      },
+      {
+       "w": "he",
+       "s": 120,
+       "e": 123,
+       "sent": 0
+      },
+      {
+       "w": "see",
+       "s": 123,
+       "e": 127,
+       "sent": 0
+      },
+      {
+       "w": "it",
+       "s": 128,
+       "e": 131,
+       "sent": 0
+      },
+      {
+       "w": "live",
+       "s": 131,
+       "e": 140,
+       "sent": 0
+      },
+      {
+       "w": "in",
+       "s": 140,
+       "e": 145,
+       "sent": 0
+      },
+      {
+       "w": "360° Plus?",
+       "s": 145,
+       "e": 174,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 194,
+     "dur": 120,
+     "file": "c00-02.mp3",
+     "text": "Under Manage, open Devices and select Kelly’s Smartphone.",
+     "words": [
+      {
+       "w": "Under",
+       "s": 197,
+       "e": 203,
+       "sent": 0
+      },
+      {
+       "w": "Manage,",
+       "s": 203,
+       "e": 217,
+       "sent": 0
+      },
+      {
+       "w": "open",
+       "s": 230,
+       "e": 235,
+       "sent": 0
+      },
+      {
+       "w": "Devices",
+       "s": 236,
+       "e": 253,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 257,
+       "e": 263,
+       "sent": 0
+      },
+      {
+       "w": "select",
+       "s": 263,
+       "e": 274,
+       "sent": 0
+      },
+      {
+       "w": "Kelly’s",
+       "s": 275,
+       "e": 285,
+       "sent": 0
+      },
+      {
+       "w": "Smartphone.",
+       "s": 285,
+       "e": 303,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 324,
+     "dur": 121,
+     "file": "c00-03.mp3",
+     "text": "Use Command to choose an action, or check the shortcuts above the tabs.",
+     "words": [
+      {
+       "w": "Use",
+       "s": 326,
+       "e": 333,
+       "sent": 0
+      },
+      {
+       "w": "Command",
+       "s": 333,
+       "e": 345,
+       "sent": 0
+      },
+      {
+       "w": "to",
+       "s": 345,
+       "e": 347,
+       "sent": 0
+      },
+      {
+       "w": "choose",
+       "s": 347,
+       "e": 354,
+       "sent": 0
+      },
+      {
+       "w": "an",
+       "s": 354,
+       "e": 356,
+       "sent": 0
+      },
+      {
+       "w": "action,",
+       "s": 356,
+       "e": 369,
+       "sent": 0
+      },
+      {
+       "w": "or",
+       "s": 380,
+       "e": 385,
+       "sent": 0
+      },
+      {
+       "w": "check",
+       "s": 385,
+       "e": 391,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 391,
+       "e": 393,
+       "sent": 0
+      },
+      {
+       "w": "shortcuts",
+       "s": 393,
+       "e": 409,
+       "sent": 0
+      },
+      {
+       "w": "above",
+       "s": 409,
+       "e": 415,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 415,
+       "e": 417,
+       "sent": 0
+      },
+      {
+       "w": "tabs.",
+       "s": 417,
+       "e": 433,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phone",
+   "title": "Check the phone",
+   "start": 458,
+   "end": 862,
+   "cues": [
+    {
+     "start": 467,
+     "dur": 97,
+     "file": "c01-00.mp3",
+     "text": "First, check that Kelly has the app open on her iPhone.",
+     "words": [
+      {
+       "w": "First,",
+       "s": 472,
+       "e": 483,
+       "sent": 0
+      },
+      {
+       "w": "check",
+       "s": 489,
+       "e": 496,
+       "sent": 0
+      },
+      {
+       "w": "that",
+       "s": 496,
+       "e": 500,
+       "sent": 0
+      },
+      {
+       "w": "Kelly",
+       "s": 501,
+       "e": 509,
+       "sent": 0
+      },
+      {
+       "w": "has",
+       "s": 509,
+       "e": 515,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 515,
+       "e": 517,
+       "sent": 0
+      },
+      {
+       "w": "app",
+       "s": 517,
+       "e": 524,
+       "sent": 0
+      },
+      {
+       "w": "open",
+       "s": 527,
+       "e": 533,
+       "sent": 0
+      },
+      {
+       "w": "on",
+       "s": 533,
+       "e": 536,
+       "sent": 0
+      },
+      {
+       "w": "her",
+       "s": 536,
+       "e": 539,
+       "sent": 0
+      },
+      {
+       "w": "iPhone.",
+       "s": 539,
+       "e": 553,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 573,
+     "dur": 94,
+     "file": "c01-01.mp3",
+     "text": "If it’s in the background, the command stays queued.",
+     "words": [
+      {
+       "w": "If",
+       "s": 576,
+       "e": 579,
+       "sent": 0
+      },
+      {
+       "w": "it’s",
+       "s": 580,
+       "e": 583,
+       "sent": 0
+      },
+      {
+       "w": "in",
+       "s": 583,
+       "e": 585,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 585,
+       "e": 587,
+       "sent": 0
+      },
+      {
+       "w": "background,",
+       "s": 588,
+       "e": 604,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 616,
+       "e": 618,
+       "sent": 0
+      },
+      {
+       "w": "command",
+       "s": 618,
+       "e": 632,
+       "sent": 0
+      },
+      {
+       "w": "stays",
+       "s": 632,
+       "e": 644,
+       "sent": 0
+      },
+      {
+       "w": "queued.",
+       "s": 644,
+       "e": 657,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 677,
+     "dur": 105,
+     "file": "c01-02.mp3",
+     "text": "On Android, the app can process commands in the background.",
+     "words": [
+      {
+       "w": "On",
+       "s": 680,
+       "e": 686,
+       "sent": 0
+      },
+      {
+       "w": "Android,",
+       "s": 687,
+       "e": 700,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 707,
+       "e": 710,
+       "sent": 0
+      },
+      {
+       "w": "app",
+       "s": 710,
+       "e": 716,
+       "sent": 0
+      },
+      {
+       "w": "can",
+       "s": 716,
+       "e": 720,
+       "sent": 0
+      },
+      {
+       "w": "process",
+       "s": 720,
+       "e": 732,
+       "sent": 0
+      },
+      {
+       "w": "commands",
+       "s": 733,
+       "e": 747,
+       "sent": 0
+      },
+      {
+       "w": "in",
+       "s": 747,
+       "e": 751,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 751,
+       "e": 753,
+       "sent": 0
+      },
+      {
+       "w": "background.",
+       "s": 753,
+       "e": 770,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 791,
+     "dur": 57,
+     "file": "c01-03.mp3",
+     "text": "That can still take time.",
+     "words": [
+      {
+       "w": "That",
+       "s": 793,
+       "e": 798,
+       "sent": 0
+      },
+      {
+       "w": "can",
+       "s": 798,
+       "e": 802,
+       "sent": 0
+      },
+      {
+       "w": "still",
+       "s": 802,
+       "e": 809,
+       "sent": 0
+      },
+      {
+       "w": "take",
+       "s": 809,
+       "e": 816,
+       "sent": 0
+      },
+      {
+       "w": "time.",
+       "s": 816,
+       "e": 829,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mode",
+   "title": "Choose a video mode",
+   "start": 862,
+   "end": 1347,
+   "cues": [
+    {
+     "start": 871,
+     "dur": 59,
+     "file": "c02-00.mp3",
+     "text": "Sam only needs a live view.",
+     "words": [
+      {
+       "w": "Sam",
+       "s": 873,
+       "e": 881,
+       "sent": 0
+      },
+      {
+       "w": "only",
+       "s": 883,
+       "e": 890,
+       "sent": 0
+      },
+      {
+       "w": "needs",
+       "s": 891,
+       "e": 897,
+       "sent": 0
+      },
+      {
+       "w": "a",
+       "s": 897,
+       "e": 898,
+       "sent": 0
+      },
+      {
+       "w": "live",
+       "s": 899,
+       "e": 908,
+       "sent": 0
+      },
+      {
+       "w": "view.",
+       "s": 908,
+       "e": 920,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 940,
+     "dur": 86,
+     "file": "c02-01.mp3",
+     "text": "For playback alone, choose Record Only.",
+     "words": [
+      {
+       "w": "For",
+       "s": 944,
+       "e": 947,
+       "sent": 0
+      },
+      {
+       "w": "playback",
+       "s": 947,
+       "e": 958,
+       "sent": 0
+      },
+      {
+       "w": "alone,",
+       "s": 958,
+       "e": 970,
+       "sent": 0
+      },
+      {
+       "w": "choose",
+       "s": 982,
+       "e": 993,
+       "sent": 0
+      },
+      {
+       "w": "Record",
+       "s": 993,
+       "e": 1002,
+       "sent": 0
+      },
+      {
+       "w": "Only.",
+       "s": 1002,
+       "e": 1015,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 1035,
+     "dur": 113,
+     "file": "c02-02.mp3",
+     "text": "To watch now and save a copy, choose Stream and Record.",
+     "words": [
+      {
+       "w": "To",
+       "s": 1038,
+       "e": 1040,
+       "sent": 0
+      },
+      {
+       "w": "watch",
+       "s": 1040,
+       "e": 1049,
+       "sent": 0
+      },
+      {
+       "w": "now",
+       "s": 1049,
+       "e": 1060,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 1060,
+       "e": 1065,
+       "sent": 0
+      },
+      {
+       "w": "save",
+       "s": 1065,
+       "e": 1071,
+       "sent": 0
+      },
+      {
+       "w": "a",
+       "s": 1071,
+       "e": 1073,
+       "sent": 0
+      },
+      {
+       "w": "copy,",
+       "s": 1073,
+       "e": 1087,
+       "sent": 0
+      },
+      {
+       "w": "choose",
+       "s": 1098,
+       "e": 1104,
+       "sent": 0
+      },
+      {
+       "w": "Stream",
+       "s": 1104,
+       "e": 1119,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 1122,
+       "e": 1125,
+       "sent": 0
+      },
+      {
+       "w": "Record.",
+       "s": 1125,
+       "e": 1137,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 1158,
+     "dur": 109,
+     "file": "c02-03.mp3",
+     "text": "For this check, select Video Start, Stream Only.",
+     "words": [
+      {
+       "w": "For",
+       "s": 1161,
+       "e": 1163,
+       "sent": 0
+      },
+      {
+       "w": "this",
+       "s": 1163,
+       "e": 1168,
+       "sent": 0
+      },
+      {
+       "w": "check,",
+       "s": 1168,
+       "e": 1178,
+       "sent": 0
+      },
+      {
+       "w": "select",
+       "s": 1190,
+       "e": 1201,
+       "sent": 0
+      },
+      {
+       "w": "Video",
+       "s": 1201,
+       "e": 1209,
+       "sent": 0
+      },
+      {
+       "w": "Start,",
+       "s": 1209,
+       "e": 1221,
+       "sent": 0
+      },
+      {
+       "w": "Stream",
+       "s": 1228,
+       "e": 1240,
+       "sent": 0
+      },
+      {
+       "w": "Only.",
+       "s": 1242,
+       "e": 1255,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 1276,
+     "dur": 57,
+     "file": "c02-04.mp3",
+     "text": "Click Send once.",
+     "words": [
+      {
+       "w": "Click",
+       "s": 1278,
+       "e": 1284,
+       "sent": 0
+      },
+      {
+       "w": "Send",
+       "s": 1285,
+       "e": 1293,
+       "sent": 0
+      },
+      {
+       "w": "once.",
+       "s": 1294,
+       "e": 1308,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "queue",
+   "title": "Follow the request",
+   "start": 1347,
+   "end": 1860,
+   "cues": [
+    {
+     "start": 1356,
+     "dur": 79,
+     "file": "c03-00.mp3",
+     "text": "Watch the video camera while the request is queued.",
+     "words": [
+      {
+       "w": "Watch",
+       "s": 1358,
+       "e": 1366,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 1366,
+       "e": 1368,
+       "sent": 0
+      },
+      {
+       "w": "video",
+       "s": 1369,
+       "e": 1377,
+       "sent": 0
+      },
+      {
+       "w": "camera",
+       "s": 1377,
+       "e": 1389,
+       "sent": 0
+      },
+      {
+       "w": "while",
+       "s": 1391,
+       "e": 1396,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 1396,
+       "e": 1398,
+       "sent": 0
+      },
+      {
+       "w": "request",
+       "s": 1399,
+       "e": 1410,
+       "sent": 0
+      },
+      {
+       "w": "is",
+       "s": 1411,
+       "e": 1413,
+       "sent": 0
+      },
+      {
+       "w": "queued.",
+       "s": 1413,
+       "e": 1424,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 1445,
+     "dur": 120,
+     "file": "c03-01.mp3",
+     "text": "In Command Queue, the same row turns green when it’s processed.",
+     "words": [
+      {
+       "w": "In",
+       "s": 1448,
+       "e": 1451,
+       "sent": 0
+      },
+      {
+       "w": "Command",
+       "s": 1451,
+       "e": 1464,
+       "sent": 0
+      },
+      {
+       "w": "Queue,",
+       "s": 1464,
+       "e": 1474,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 1487,
+       "e": 1490,
+       "sent": 0
+      },
+      {
+       "w": "same",
+       "s": 1490,
+       "e": 1501,
+       "sent": 0
+      },
+      {
+       "w": "row",
+       "s": 1502,
+       "e": 1507,
+       "sent": 0
+      },
+      {
+       "w": "turns",
+       "s": 1508,
+       "e": 1517,
+       "sent": 0
+      },
+      {
+       "w": "green",
+       "s": 1517,
+       "e": 1529,
+       "sent": 0
+      },
+      {
+       "w": "when",
+       "s": 1529,
+       "e": 1532,
+       "sent": 0
+      },
+      {
+       "w": "it’s",
+       "s": 1532,
+       "e": 1536,
+       "sent": 0
+      },
+      {
+       "w": "processed.",
+       "s": 1536,
+       "e": 1554,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 1575,
+     "dur": 99,
+     "file": "c03-02.mp3",
+     "text": "The ring can still be spinning, so don’t send it again.",
+     "words": [
+      {
+       "w": "The",
+       "s": 1577,
+       "e": 1580,
+       "sent": 0
+      },
+      {
+       "w": "ring",
+       "s": 1580,
+       "e": 1588,
+       "sent": 0
+      },
+      {
+       "w": "can",
+       "s": 1589,
+       "e": 1593,
+       "sent": 0
+      },
+      {
+       "w": "still",
+       "s": 1594,
+       "e": 1599,
+       "sent": 0
+      },
+      {
+       "w": "be",
+       "s": 1599,
+       "e": 1602,
+       "sent": 0
+      },
+      {
+       "w": "spinning,",
+       "s": 1602,
+       "e": 1615,
+       "sent": 0
+      },
+      {
+       "w": "so",
+       "s": 1626,
+       "e": 1635,
+       "sent": 0
+      },
+      {
+       "w": "don’t",
+       "s": 1636,
+       "e": 1642,
+       "sent": 0
+      },
+      {
+       "w": "send",
+       "s": 1642,
+       "e": 1648,
+       "sent": 0
+      },
+      {
+       "w": "it",
+       "s": 1648,
+       "e": 1649,
+       "sent": 0
+      },
+      {
+       "w": "again.",
+       "s": 1650,
+       "e": 1662,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 1683,
+     "dur": 77,
+     "file": "c03-03.mp3",
+     "text": "Wait for the red square to replace the camera.",
+     "words": [
+      {
+       "w": "Wait",
+       "s": 1685,
+       "e": 1694,
+       "sent": 0
+      },
+      {
+       "w": "for",
+       "s": 1694,
+       "e": 1697,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 1697,
+       "e": 1699,
+       "sent": 0
+      },
+      {
+       "w": "red",
+       "s": 1700,
+       "e": 1706,
+       "sent": 0
+      },
+      {
+       "w": "square",
+       "s": 1707,
+       "e": 1719,
+       "sent": 0
+      },
+      {
+       "w": "to",
+       "s": 1719,
+       "e": 1723,
+       "sent": 0
+      },
+      {
+       "w": "replace",
+       "s": 1724,
+       "e": 1733,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 1733,
+       "e": 1735,
+       "sent": 0
+      },
+      {
+       "w": "camera.",
+       "s": 1736,
+       "e": 1749,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 1770,
+     "dur": 77,
+     "file": "c03-04.mp3",
+     "text": "The video start options are now disabled.",
+     "words": [
+      {
+       "w": "The",
+       "s": 1772,
+       "e": 1774,
+       "sent": 0
+      },
+      {
+       "w": "video",
+       "s": 1774,
+       "e": 1784,
+       "sent": 0
+      },
+      {
+       "w": "start",
+       "s": 1785,
+       "e": 1793,
+       "sent": 0
+      },
+      {
+       "w": "options",
+       "s": 1793,
+       "e": 1807,
+       "sent": 0
+      },
+      {
+       "w": "are",
+       "s": 1807,
+       "e": 1812,
+       "sent": 0
+      },
+      {
+       "w": "now",
+       "s": 1812,
+       "e": 1818,
+       "sent": 0
+      },
+      {
+       "w": "disabled.",
+       "s": 1819,
+       "e": 1835,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "log",
+   "title": "Match the ID in Log",
+   "start": 1860,
+   "end": 2342,
+   "cues": [
+    {
+     "start": 1869,
+     "dur": 93,
+     "file": "c04-00.mp3",
+     "text": "Open Log and read from the oldest entry upward.",
+     "words": [
+      {
+       "w": "Open",
+       "s": 1872,
+       "e": 1881,
+       "sent": 0
+      },
+      {
+       "w": "Log",
+       "s": 1881,
+       "e": 1892,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 1893,
+       "e": 1899,
+       "sent": 0
+      },
+      {
+       "w": "read",
+       "s": 1899,
+       "e": 1907,
+       "sent": 0
+      },
+      {
+       "w": "from",
+       "s": 1907,
+       "e": 1911,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 1912,
+       "e": 1915,
+       "sent": 0
+      },
+      {
+       "w": "oldest",
+       "s": 1917,
+       "e": 1930,
+       "sent": 0
+      },
+      {
+       "w": "entry",
+       "s": 1931,
+       "e": 1940,
+       "sent": 0
+      },
+      {
+       "w": "upward.",
+       "s": 1940,
+       "e": 1952,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 1972,
+     "dur": 79,
+     "file": "c04-01.mp3",
+     "text": "Find the request ID from Command Queue.",
+     "words": [
+      {
+       "w": "Find",
+       "s": 1976,
+       "e": 1983,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 1983,
+       "e": 1985,
+       "sent": 0
+      },
+      {
+       "w": "request",
+       "s": 1985,
+       "e": 1997,
+       "sent": 0
+      },
+      {
+       "w": "ID",
+       "s": 1997,
+       "e": 2010,
+       "sent": 0
+      },
+      {
+       "w": "from",
+       "s": 2010,
+       "e": 2017,
+       "sent": 0
+      },
+      {
+       "w": "Command",
+       "s": 2017,
+       "e": 2029,
+       "sent": 0
+      },
+      {
+       "w": "Queue.",
+       "s": 2029,
+       "e": 2040,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 2061,
+     "dur": 110,
+     "file": "c04-02.mp3",
+     "text": "A push notification entry shows that the phone picked up the request.",
+     "words": [
+      {
+       "w": "A",
+       "s": 2064,
+       "e": 2066,
+       "sent": 0
+      },
+      {
+       "w": "push",
+       "s": 2066,
+       "e": 2073,
+       "sent": 0
+      },
+      {
+       "w": "notification",
+       "s": 2073,
+       "e": 2096,
+       "sent": 0
+      },
+      {
+       "w": "entry",
+       "s": 2096,
+       "e": 2105,
+       "sent": 0
+      },
+      {
+       "w": "shows",
+       "s": 2105,
+       "e": 2116,
+       "sent": 0
+      },
+      {
+       "w": "that",
+       "s": 2116,
+       "e": 2119,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 2119,
+       "e": 2121,
+       "sent": 0
+      },
+      {
+       "w": "phone",
+       "s": 2122,
+       "e": 2132,
+       "sent": 0
+      },
+      {
+       "w": "picked",
+       "s": 2132,
+       "e": 2138,
+       "sent": 0
+      },
+      {
+       "w": "up",
+       "s": 2139,
+       "e": 2141,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 2142,
+       "e": 2144,
+       "sent": 0
+      },
+      {
+       "w": "request.",
+       "s": 2144,
+       "e": 2160,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 2180,
+     "dur": 81,
+     "file": "c04-03.mp3",
+     "text": "Match the same ID on the server entry.",
+     "words": [
+      {
+       "w": "Match",
+       "s": 2182,
+       "e": 2193,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 2193,
+       "e": 2196,
+       "sent": 0
+      },
+      {
+       "w": "same",
+       "s": 2196,
+       "e": 2206,
+       "sent": 0
+      },
+      {
+       "w": "ID",
+       "s": 2206,
+       "e": 2220,
+       "sent": 0
+      },
+      {
+       "w": "on",
+       "s": 2221,
+       "e": 2226,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 2226,
+       "e": 2228,
+       "sent": 0
+      },
+      {
+       "w": "server",
+       "s": 2228,
+       "e": 2237,
+       "sent": 0
+      },
+      {
+       "w": "entry.",
+       "s": 2238,
+       "e": 2250,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 2271,
+     "dur": 57,
+     "file": "c04-04.mp3",
+     "text": "Now check the picture.",
+     "words": [
+      {
+       "w": "Now",
+       "s": 2273,
+       "e": 2282,
+       "sent": 0
+      },
+      {
+       "w": "check",
+       "s": 2283,
+       "e": 2289,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 2289,
+       "e": 2291,
+       "sent": 0
+      },
+      {
+       "w": "picture.",
+       "s": 2291,
+       "e": 2304,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "collects",
+   "title": "Wait for the picture",
+   "start": 2342,
+   "end": 2697,
+   "cues": [
+    {
+     "start": 2351,
+     "dur": 74,
+     "file": "c05-00.mp3",
+     "text": "Open Collects and look for the Live badge.",
+     "words": [
+      {
+       "w": "Open",
+       "s": 2353,
+       "e": 2361,
+       "sent": 0
+      },
+      {
+       "w": "Collects",
+       "s": 2361,
+       "e": 2373,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 2375,
+       "e": 2380,
+       "sent": 0
+      },
+      {
+       "w": "look",
+       "s": 2380,
+       "e": 2385,
+       "sent": 0
+      },
+      {
+       "w": "for",
+       "s": 2385,
+       "e": 2387,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 2388,
+       "e": 2390,
+       "sent": 0
+      },
+      {
+       "w": "Live",
+       "s": 2390,
+       "e": 2399,
+       "sent": 0
+      },
+      {
+       "w": "badge.",
+       "s": 2399,
+       "e": 2414,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 2434,
+     "dur": 63,
+     "file": "c05-01.mp3",
+     "text": "The picture can take a moment to appear.",
+     "words": [
+      {
+       "w": "The",
+       "s": 2436,
+       "e": 2438,
+       "sent": 0
+      },
+      {
+       "w": "picture",
+       "s": 2439,
+       "e": 2449,
+       "sent": 0
+      },
+      {
+       "w": "can",
+       "s": 2450,
+       "e": 2453,
+       "sent": 0
+      },
+      {
+       "w": "take",
+       "s": 2453,
+       "e": 2459,
+       "sent": 0
+      },
+      {
+       "w": "a",
+       "s": 2459,
+       "e": 2460,
+       "sent": 0
+      },
+      {
+       "w": "moment",
+       "s": 2461,
+       "e": 2470,
+       "sent": 0
+      },
+      {
+       "w": "to",
+       "s": 2470,
+       "e": 2473,
+       "sent": 0
+      },
+      {
+       "w": "appear.",
+       "s": 2474,
+       "e": 2486,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 2506,
+     "dur": 105,
+     "file": "c05-02.mp3",
+     "text": "There it is! The sign is swinging from one bolt.",
+     "words": [
+      {
+       "w": "There",
+       "s": 2509,
+       "e": 2516,
+       "sent": 0
+      },
+      {
+       "w": "it",
+       "s": 2517,
+       "e": 2519,
+       "sent": 0
+      },
+      {
+       "w": "is!",
+       "s": 2519,
+       "e": 2531,
+       "sent": 0
+      },
+      {
+       "w": "The",
+       "s": 2542,
+       "e": 2544,
+       "sent": 1
+      },
+      {
+       "w": "sign",
+       "s": 2544,
+       "e": 2556,
+       "sent": 1
+      },
+      {
+       "w": "is",
+       "s": 2557,
+       "e": 2561,
+       "sent": 1
+      },
+      {
+       "w": "swinging",
+       "s": 2561,
+       "e": 2576,
+       "sent": 1
+      },
+      {
+       "w": "from",
+       "s": 2576,
+       "e": 2583,
+       "sent": 1
+      },
+      {
+       "w": "one",
+       "s": 2583,
+       "e": 2589,
+       "sent": 1
+      },
+      {
+       "w": "bolt.",
+       "s": 2589,
+       "e": 2600,
+       "sent": 1
+      }
+     ]
+    },
+    {
+     "start": 2621,
+     "dur": 62,
+     "file": "c05-03.mp3",
+     "text": "Now Sam can see what Kelly meant.",
+     "words": [
+      {
+       "w": "Now",
+       "s": 2623,
+       "e": 2629,
+       "sent": 0
+      },
+      {
+       "w": "Sam",
+       "s": 2630,
+       "e": 2640,
+       "sent": 0
+      },
+      {
+       "w": "can",
+       "s": 2640,
+       "e": 2643,
+       "sent": 0
+      },
+      {
+       "w": "see",
+       "s": 2643,
+       "e": 2650,
+       "sent": 0
+      },
+      {
+       "w": "what",
+       "s": 2650,
+       "e": 2653,
+       "sent": 0
+      },
+      {
+       "w": "Kelly",
+       "s": 2653,
+       "e": 2661,
+       "sent": 0
+      },
+      {
+       "w": "meant.",
+       "s": 2662,
+       "e": 2672,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "files",
+   "title": "Check earlier uploads",
+   "start": 2697,
+   "end": 3157,
+   "cues": [
+    {
+     "start": 2706,
+     "dur": 77,
+     "file": "c06-00.mp3",
+     "text": "Open Files while the video is still running.",
+     "words": [
+      {
+       "w": "Open",
+       "s": 2708,
+       "e": 2716,
+       "sent": 0
+      },
+      {
+       "w": "Files",
+       "s": 2716,
+       "e": 2729,
+       "sent": 0
+      },
+      {
+       "w": "while",
+       "s": 2729,
+       "e": 2733,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 2734,
+       "e": 2736,
+       "sent": 0
+      },
+      {
+       "w": "video",
+       "s": 2736,
+       "e": 2749,
+       "sent": 0
+      },
+      {
+       "w": "is",
+       "s": 2749,
+       "e": 2753,
+       "sent": 0
+      },
+      {
+       "w": "still",
+       "s": 2753,
+       "e": 2761,
+       "sent": 0
+      },
+      {
+       "w": "running.",
+       "s": 2762,
+       "e": 2772,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 2793,
+     "dur": 115,
+     "file": "c06-01.mp3",
+     "text": "These two cards and the rows below show the same two uploads.",
+     "words": [
+      {
+       "w": "These",
+       "s": 2795,
+       "e": 2802,
+       "sent": 0
+      },
+      {
+       "w": "two",
+       "s": 2802,
+       "e": 2807,
+       "sent": 0
+      },
+      {
+       "w": "cards",
+       "s": 2808,
+       "e": 2823,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 2824,
+       "e": 2828,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 2828,
+       "e": 2830,
+       "sent": 0
+      },
+      {
+       "w": "rows",
+       "s": 2830,
+       "e": 2840,
+       "sent": 0
+      },
+      {
+       "w": "below",
+       "s": 2840,
+       "e": 2851,
+       "sent": 0
+      },
+      {
+       "w": "show",
+       "s": 2851,
+       "e": 2860,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 2860,
+       "e": 2863,
+       "sent": 0
+      },
+      {
+       "w": "same",
+       "s": 2863,
+       "e": 2874,
+       "sent": 0
+      },
+      {
+       "w": "two",
+       "s": 2874,
+       "e": 2880,
+       "sent": 0
+      },
+      {
+       "w": "uploads.",
+       "s": 2880,
+       "e": 2896,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 2917,
+     "dur": 57,
+     "file": "c06-02.mp3",
+     "text": "Check Date Added.",
+     "words": [
+      {
+       "w": "Check",
+       "s": 2920,
+       "e": 2927,
+       "sent": 0
+      },
+      {
+       "w": "Date",
+       "s": 2928,
+       "e": 2934,
+       "sent": 0
+      },
+      {
+       "w": "Added.",
+       "s": 2934,
+       "e": 2945,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 2984,
+     "dur": 88,
+     "file": "c06-03.mp3",
+     "text": "Both files arrived well before this stream began.",
+     "words": [
+      {
+       "w": "Both",
+       "s": 2986,
+       "e": 2993,
+       "sent": 0
+      },
+      {
+       "w": "files",
+       "s": 2994,
+       "e": 3007,
+       "sent": 0
+      },
+      {
+       "w": "arrived",
+       "s": 3008,
+       "e": 3021,
+       "sent": 0
+      },
+      {
+       "w": "well",
+       "s": 3021,
+       "e": 3028,
+       "sent": 0
+      },
+      {
+       "w": "before",
+       "s": 3029,
+       "e": 3036,
+       "sent": 0
+      },
+      {
+       "w": "this",
+       "s": 3037,
+       "e": 3041,
+       "sent": 0
+      },
+      {
+       "w": "stream",
+       "s": 3041,
+       "e": 3048,
+       "sent": 0
+      },
+      {
+       "w": "began.",
+       "s": 3048,
+       "e": 3061,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 3081,
+     "dur": 62,
+     "file": "c06-04.mp3",
+     "text": "The red square is still there.",
+     "words": [
+      {
+       "w": "The",
+       "s": 3084,
+       "e": 3086,
+       "sent": 0
+      },
+      {
+       "w": "red",
+       "s": 3086,
+       "e": 3093,
+       "sent": 0
+      },
+      {
+       "w": "square",
+       "s": 3093,
+       "e": 3107,
+       "sent": 0
+      },
+      {
+       "w": "is",
+       "s": 3114,
+       "e": 3117,
+       "sent": 0
+      },
+      {
+       "w": "still",
+       "s": 3117,
+       "e": 3124,
+       "sent": 0
+      },
+      {
+       "w": "there.",
+       "s": 3124,
+       "e": 3133,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stop",
+   "title": "Stop the video",
+   "start": 3157,
+   "end": 3583,
+   "cues": [
+    {
+     "start": 3166,
+     "dur": 113,
+     "file": "c07-00.mp3",
+     "text": "Back in Collects, the crosshair controls location tracking.",
+     "words": [
+      {
+       "w": "Back",
+       "s": 3169,
+       "e": 3177,
+       "sent": 0
+      },
+      {
+       "w": "in",
+       "s": 3177,
+       "e": 3182,
+       "sent": 0
+      },
+      {
+       "w": "Collects,",
+       "s": 3183,
+       "e": 3199,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 3206,
+       "e": 3208,
+       "sent": 0
+      },
+      {
+       "w": "crosshair",
+       "s": 3209,
+       "e": 3224,
+       "sent": 0
+      },
+      {
+       "w": "controls",
+       "s": 3224,
+       "e": 3240,
+       "sent": 0
+      },
+      {
+       "w": "location",
+       "s": 3240,
+       "e": 3254,
+       "sent": 0
+      },
+      {
+       "w": "tracking.",
+       "s": 3254,
+       "e": 3268,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 3289,
+     "dur": 106,
+     "file": "c07-01.mp3",
+     "text": "Move one place left and hover over the red square.",
+     "words": [
+      {
+       "w": "Move",
+       "s": 3291,
+       "e": 3300,
+       "sent": 0
+      },
+      {
+       "w": "one",
+       "s": 3300,
+       "e": 3308,
+       "sent": 0
+      },
+      {
+       "w": "place",
+       "s": 3308,
+       "e": 3316,
+       "sent": 0
+      },
+      {
+       "w": "left",
+       "s": 3316,
+       "e": 3327,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 3338,
+       "e": 3343,
+       "sent": 0
+      },
+      {
+       "w": "hover",
+       "s": 3344,
+       "e": 3356,
+       "sent": 0
+      },
+      {
+       "w": "over",
+       "s": 3356,
+       "e": 3361,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 3361,
+       "e": 3364,
+       "sent": 0
+      },
+      {
+       "w": "red",
+       "s": 3364,
+       "e": 3370,
+       "sent": 0
+      },
+      {
+       "w": "square.",
+       "s": 3370,
+       "e": 3383,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 3404,
+     "dur": 88,
+     "file": "c07-02.mp3",
+     "text": "When the tooltip says Stop Video, click once.",
+     "words": [
+      {
+       "w": "When",
+       "s": 3406,
+       "e": 3410,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 3410,
+       "e": 3412,
+       "sent": 0
+      },
+      {
+       "w": "tooltip",
+       "s": 3412,
+       "e": 3427,
+       "sent": 0
+      },
+      {
+       "w": "says",
+       "s": 3427,
+       "e": 3435,
+       "sent": 0
+      },
+      {
+       "w": "Stop",
+       "s": 3435,
+       "e": 3443,
+       "sent": 0
+      },
+      {
+       "w": "Video,",
+       "s": 3443,
+       "e": 3455,
+       "sent": 0
+      },
+      {
+       "w": "click",
+       "s": 3462,
+       "e": 3468,
+       "sent": 0
+      },
+      {
+       "w": "once.",
+       "s": 3468,
+       "e": 3482,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 3502,
+     "dur": 67,
+     "file": "c07-03.mp3",
+     "text": "Wait for the camera icon to return.",
+     "words": [
+      {
+       "w": "Wait",
+       "s": 3504,
+       "e": 3512,
+       "sent": 0
+      },
+      {
+       "w": "for",
+       "s": 3512,
+       "e": 3515,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 3515,
+       "e": 3517,
+       "sent": 0
+      },
+      {
+       "w": "camera",
+       "s": 3517,
+       "e": 3528,
+       "sent": 0
+      },
+      {
+       "w": "icon",
+       "s": 3528,
+       "e": 3540,
+       "sent": 0
+      },
+      {
+       "w": "to",
+       "s": 3540,
+       "e": 3544,
+       "sent": 0
+      },
+      {
+       "w": "return.",
+       "s": 3544,
+       "e": 3558,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "verify",
+   "title": "Verify both commands",
+   "start": 3583,
+   "end": 4204,
+   "cues": [
+    {
+     "start": 3592,
+     "dur": 77,
+     "file": "c08-00.mp3",
+     "text": "Collects confirms that the stream has stopped.",
+     "words": [
+      {
+       "w": "Collects",
+       "s": 3594,
+       "e": 3605,
+       "sent": 0
+      },
+      {
+       "w": "confirms",
+       "s": 3605,
+       "e": 3620,
+       "sent": 0
+      },
+      {
+       "w": "that",
+       "s": 3620,
+       "e": 3624,
+       "sent": 0
+      },
+      {
+       "w": "the",
+       "s": 3624,
+       "e": 3627,
+       "sent": 0
+      },
+      {
+       "w": "stream",
+       "s": 3627,
+       "e": 3640,
+       "sent": 0
+      },
+      {
+       "w": "has",
+       "s": 3640,
+       "e": 3646,
+       "sent": 0
+      },
+      {
+       "w": "stopped.",
+       "s": 3646,
+       "e": 3658,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 3679,
+     "dur": 108,
+     "file": "c08-01.mp3",
+     "text": "Back in Command Queue, look for two processed commands.",
+     "words": [
+      {
+       "w": "Back",
+       "s": 3681,
+       "e": 3689,
+       "sent": 0
+      },
+      {
+       "w": "in",
+       "s": 3689,
+       "e": 3696,
+       "sent": 0
+      },
+      {
+       "w": "Command",
+       "s": 3696,
+       "e": 3707,
+       "sent": 0
+      },
+      {
+       "w": "Queue,",
+       "s": 3707,
+       "e": 3715,
+       "sent": 0
+      },
+      {
+       "w": "look",
+       "s": 3729,
+       "e": 3733,
+       "sent": 0
+      },
+      {
+       "w": "for",
+       "s": 3734,
+       "e": 3737,
+       "sent": 0
+      },
+      {
+       "w": "two",
+       "s": 3738,
+       "e": 3744,
+       "sent": 0
+      },
+      {
+       "w": "processed",
+       "s": 3745,
+       "e": 3758,
+       "sent": 0
+      },
+      {
+       "w": "commands.",
+       "s": 3758,
+       "e": 3775,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 3796,
+     "dur": 97,
+     "file": "c08-02.mp3",
+     "text": "Video Start and Video Stop each have their own ID.",
+     "words": [
+      {
+       "w": "Video",
+       "s": 3797,
+       "e": 3805,
+       "sent": 0
+      },
+      {
+       "w": "Start",
+       "s": 3805,
+       "e": 3818,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 3825,
+       "e": 3829,
+       "sent": 0
+      },
+      {
+       "w": "Video",
+       "s": 3829,
+       "e": 3839,
+       "sent": 0
+      },
+      {
+       "w": "Stop",
+       "s": 3839,
+       "e": 3849,
+       "sent": 0
+      },
+      {
+       "w": "each",
+       "s": 3852,
+       "e": 3856,
+       "sent": 0
+      },
+      {
+       "w": "have",
+       "s": 3856,
+       "e": 3861,
+       "sent": 0
+      },
+      {
+       "w": "their",
+       "s": 3861,
+       "e": 3865,
+       "sent": 0
+      },
+      {
+       "w": "own",
+       "s": 3865,
+       "e": 3870,
+       "sent": 0
+      },
+      {
+       "w": "ID.",
+       "s": 3870,
+       "e": 3882,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 3902,
+     "dur": 96,
+     "file": "c08-03.mp3",
+     "text": "A play button alone doesn’t confirm a saved recording.",
+     "words": [
+      {
+       "w": "A",
+       "s": 3905,
+       "e": 3907,
+       "sent": 0
+      },
+      {
+       "w": "play",
+       "s": 3908,
+       "e": 3915,
+       "sent": 0
+      },
+      {
+       "w": "button",
+       "s": 3915,
+       "e": 3927,
+       "sent": 0
+      },
+      {
+       "w": "alone",
+       "s": 3930,
+       "e": 3941,
+       "sent": 0
+      },
+      {
+       "w": "doesn’t",
+       "s": 3942,
+       "e": 3950,
+       "sent": 0
+      },
+      {
+       "w": "confirm",
+       "s": 3950,
+       "e": 3960,
+       "sent": 0
+      },
+      {
+       "w": "a",
+       "s": 3961,
+       "e": 3962,
+       "sent": 0
+      },
+      {
+       "w": "saved",
+       "s": 3962,
+       "e": 3972,
+       "sent": 0
+      },
+      {
+       "w": "recording.",
+       "s": 3972,
+       "e": 3987,
+       "sent": 0
+      }
+     ]
+    },
+    {
+     "start": 4008,
+     "dur": 108,
+     "file": "c08-04.mp3",
+     "text": "For live video and playback, choose Stream and Record.",
+     "words": [
+      {
+       "w": "For",
+       "s": 4011,
+       "e": 4014,
+       "sent": 0
+      },
+      {
+       "w": "live",
+       "s": 4014,
+       "e": 4021,
+       "sent": 0
+      },
+      {
+       "w": "video",
+       "s": 4021,
+       "e": 4034,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 4034,
+       "e": 4039,
+       "sent": 0
+      },
+      {
+       "w": "playback,",
+       "s": 4039,
+       "e": 4055,
+       "sent": 0
+      },
+      {
+       "w": "choose",
+       "s": 4062,
+       "e": 4071,
+       "sent": 0
+      },
+      {
+       "w": "Stream",
+       "s": 4071,
+       "e": 4085,
+       "sent": 0
+      },
+      {
+       "w": "and",
+       "s": 4088,
+       "e": 4093,
+       "sent": 0
+      },
+      {
+       "w": "Record.",
+       "s": 4093,
+       "e": 4104,
+       "sent": 0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "start": 15,
+   "dur": 89,
+   "file": "c00-00.mp3"
+  },
+  {
+   "start": 113,
+   "dur": 72,
+   "file": "c00-01.mp3"
+  },
+  {
+   "start": 194,
+   "dur": 120,
+   "file": "c00-02.mp3"
+  },
+  {
+   "start": 324,
+   "dur": 121,
+   "file": "c00-03.mp3"
+  },
+  {
+   "start": 467,
+   "dur": 97,
+   "file": "c01-00.mp3"
+  },
+  {
+   "start": 573,
+   "dur": 94,
+   "file": "c01-01.mp3"
+  },
+  {
+   "start": 677,
+   "dur": 105,
+   "file": "c01-02.mp3"
+  },
+  {
+   "start": 791,
+   "dur": 57,
+   "file": "c01-03.mp3"
+  },
+  {
+   "start": 871,
+   "dur": 59,
+   "file": "c02-00.mp3"
+  },
+  {
+   "start": 940,
+   "dur": 86,
+   "file": "c02-01.mp3"
+  },
+  {
+   "start": 1035,
+   "dur": 113,
+   "file": "c02-02.mp3"
+  },
+  {
+   "start": 1158,
+   "dur": 109,
+   "file": "c02-03.mp3"
+  },
+  {
+   "start": 1276,
+   "dur": 57,
+   "file": "c02-04.mp3"
+  },
+  {
+   "start": 1356,
+   "dur": 79,
+   "file": "c03-00.mp3"
+  },
+  {
+   "start": 1445,
+   "dur": 120,
+   "file": "c03-01.mp3"
+  },
+  {
+   "start": 1575,
+   "dur": 99,
+   "file": "c03-02.mp3"
+  },
+  {
+   "start": 1683,
+   "dur": 77,
+   "file": "c03-03.mp3"
+  },
+  {
+   "start": 1770,
+   "dur": 77,
+   "file": "c03-04.mp3"
+  },
+  {
+   "start": 1869,
+   "dur": 93,
+   "file": "c04-00.mp3"
+  },
+  {
+   "start": 1972,
+   "dur": 79,
+   "file": "c04-01.mp3"
+  },
+  {
+   "start": 2061,
+   "dur": 110,
+   "file": "c04-02.mp3"
+  },
+  {
+   "start": 2180,
+   "dur": 81,
+   "file": "c04-03.mp3"
+  },
+  {
+   "start": 2271,
+   "dur": 57,
+   "file": "c04-04.mp3"
+  },
+  {
+   "start": 2351,
+   "dur": 74,
+   "file": "c05-00.mp3"
+  },
+  {
+   "start": 2434,
+   "dur": 63,
+   "file": "c05-01.mp3"
+  },
+  {
+   "start": 2506,
+   "dur": 105,
+   "file": "c05-02.mp3"
+  },
+  {
+   "start": 2621,
+   "dur": 62,
+   "file": "c05-03.mp3"
+  },
+  {
+   "start": 2706,
+   "dur": 77,
+   "file": "c06-00.mp3"
+  },
+  {
+   "start": 2793,
+   "dur": 115,
+   "file": "c06-01.mp3"
+  },
+  {
+   "start": 2917,
+   "dur": 57,
+   "file": "c06-02.mp3"
+  },
+  {
+   "start": 2984,
+   "dur": 88,
+   "file": "c06-03.mp3"
+  },
+  {
+   "start": 3081,
+   "dur": 62,
+   "file": "c06-04.mp3"
+  },
+  {
+   "start": 3166,
+   "dur": 113,
+   "file": "c07-00.mp3"
+  },
+  {
+   "start": 3289,
+   "dur": 106,
+   "file": "c07-01.mp3"
+  },
+  {
+   "start": 3404,
+   "dur": 88,
+   "file": "c07-02.mp3"
+  },
+  {
+   "start": 3502,
+   "dur": 67,
+   "file": "c07-03.mp3"
+  },
+  {
+   "start": 3592,
+   "dur": 77,
+   "file": "c08-00.mp3"
+  },
+  {
+   "start": 3679,
+   "dur": 108,
+   "file": "c08-01.mp3"
+  },
+  {
+   "start": 3796,
+   "dur": 97,
+   "file": "c08-02.mp3"
+  },
+  {
+   "start": 3902,
+   "dur": 96,
+   "file": "c08-03.mp3"
+  },
+  {
+   "start": 4008,
+   "dur": 108,
+   "file": "c08-04.mp3"
+  }
+ ],
+ "captions": [
+  {
+   "s": 17,
+   "e": 93,
+   "words": [
+    {
+     "w": "Kelly",
+     "s": 17,
+     "e": 25
+    },
+    {
+     "w": "needs",
+     "s": 25,
+     "e": 31
+    },
+    {
+     "w": "to",
+     "s": 32,
+     "e": 34
+    },
+    {
+     "w": "show",
+     "s": 34,
+     "e": 45
+    },
+    {
+     "w": "Sam",
+     "s": 45,
+     "e": 55
+    },
+    {
+     "w": "a",
+     "s": 58,
+     "e": 60
+    },
+    {
+     "w": "loose",
+     "s": 60,
+     "e": 68
+    },
+    {
+     "w": "sign",
+     "s": 69,
+     "e": 78
+    },
+    {
+     "w": "at",
+     "s": 78,
+     "e": 81
+    },
+    {
+     "w": "the",
+     "s": 81,
+     "e": 82
+    },
+    {
+     "w": "gate.",
+     "s": 83,
+     "e": 93
+    }
+   ],
+   "from": 14,
+   "to": 101
+  },
+  {
+   "s": 116,
+   "e": 174,
+   "words": [
+    {
+     "w": "Can",
+     "s": 116,
+     "e": 119
+    },
+    {
+     "w": "he",
+     "s": 120,
+     "e": 123
+    },
+    {
+     "w": "see",
+     "s": 123,
+     "e": 127
+    },
+    {
+     "w": "it",
+     "s": 128,
+     "e": 131
+    },
+    {
+     "w": "live",
+     "s": 131,
+     "e": 140
+    },
+    {
+     "w": "in",
+     "s": 140,
+     "e": 145
+    },
+    {
+     "w": "360° Plus?",
+     "s": 145,
+     "e": 174
+    }
+   ],
+   "from": 113,
+   "to": 182
+  },
+  {
+   "s": 197,
+   "e": 253,
+   "words": [
+    {
+     "w": "Under",
+     "s": 197,
+     "e": 203
+    },
+    {
+     "w": "Manage,",
+     "s": 203,
+     "e": 217
+    },
+    {
+     "w": "open",
+     "s": 230,
+     "e": 235
+    },
+    {
+     "w": "Devices",
+     "s": 236,
+     "e": 253
+    }
+   ],
+   "from": 194,
+   "to": 256
+  },
+  {
+   "s": 257,
+   "e": 303,
+   "words": [
+    {
+     "w": "and",
+     "s": 257,
+     "e": 263
+    },
+    {
+     "w": "select",
+     "s": 263,
+     "e": 274
+    },
+    {
+     "w": "Kelly’s",
+     "s": 275,
+     "e": 285
+    },
+    {
+     "w": "Smartphone.",
+     "s": 285,
+     "e": 303
+    }
+   ],
+   "from": 254,
+   "to": 311
+  },
+  {
+   "s": 326,
+   "e": 369,
+   "words": [
+    {
+     "w": "Use",
+     "s": 326,
+     "e": 333
+    },
+    {
+     "w": "Command",
+     "s": 333,
+     "e": 345
+    },
+    {
+     "w": "to",
+     "s": 345,
+     "e": 347
+    },
+    {
+     "w": "choose",
+     "s": 347,
+     "e": 354
+    },
+    {
+     "w": "an",
+     "s": 354,
+     "e": 356
+    },
+    {
+     "w": "action,",
+     "s": 356,
+     "e": 369
+    }
+   ],
+   "from": 323,
+   "to": 379
+  },
+  {
+   "s": 380,
+   "e": 433,
+   "words": [
+    {
+     "w": "or",
+     "s": 380,
+     "e": 385
+    },
+    {
+     "w": "check",
+     "s": 385,
+     "e": 391
+    },
+    {
+     "w": "the",
+     "s": 391,
+     "e": 393
+    },
+    {
+     "w": "shortcuts",
+     "s": 393,
+     "e": 409
+    },
+    {
+     "w": "above",
+     "s": 409,
+     "e": 415
+    },
+    {
+     "w": "the",
+     "s": 415,
+     "e": 417
+    },
+    {
+     "w": "tabs.",
+     "s": 417,
+     "e": 433
+    }
+   ],
+   "from": 377,
+   "to": 441
+  },
+  {
+   "s": 472,
+   "e": 553,
+   "words": [
+    {
+     "w": "First,",
+     "s": 472,
+     "e": 483
+    },
+    {
+     "w": "check",
+     "s": 489,
+     "e": 496
+    },
+    {
+     "w": "that",
+     "s": 496,
+     "e": 500
+    },
+    {
+     "w": "Kelly",
+     "s": 501,
+     "e": 509
+    },
+    {
+     "w": "has",
+     "s": 509,
+     "e": 515
+    },
+    {
+     "w": "the",
+     "s": 515,
+     "e": 517
+    },
+    {
+     "w": "app",
+     "s": 517,
+     "e": 524
+    },
+    {
+     "w": "open",
+     "s": 527,
+     "e": 533
+    },
+    {
+     "w": "on",
+     "s": 533,
+     "e": 536
+    },
+    {
+     "w": "her",
+     "s": 536,
+     "e": 539
+    },
+    {
+     "w": "iPhone.",
+     "s": 539,
+     "e": 553
+    }
+   ],
+   "from": 469,
+   "to": 561
+  },
+  {
+   "s": 576,
+   "e": 657,
+   "words": [
+    {
+     "w": "If",
+     "s": 576,
+     "e": 579
+    },
+    {
+     "w": "it’s",
+     "s": 580,
+     "e": 583
+    },
+    {
+     "w": "in",
+     "s": 583,
+     "e": 585
+    },
+    {
+     "w": "the",
+     "s": 585,
+     "e": 587
+    },
+    {
+     "w": "background,",
+     "s": 588,
+     "e": 604
+    },
+    {
+     "w": "the",
+     "s": 616,
+     "e": 618
+    },
+    {
+     "w": "command",
+     "s": 618,
+     "e": 632
+    },
+    {
+     "w": "stays",
+     "s": 632,
+     "e": 644
+    },
+    {
+     "w": "queued.",
+     "s": 644,
+     "e": 657
+    }
+   ],
+   "from": 573,
+   "to": 665
+  },
+  {
+   "s": 680,
+   "e": 732,
+   "words": [
+    {
+     "w": "On",
+     "s": 680,
+     "e": 686
+    },
+    {
+     "w": "Android,",
+     "s": 687,
+     "e": 700
+    },
+    {
+     "w": "the",
+     "s": 707,
+     "e": 710
+    },
+    {
+     "w": "app",
+     "s": 710,
+     "e": 716
+    },
+    {
+     "w": "can",
+     "s": 716,
+     "e": 720
+    },
+    {
+     "w": "process",
+     "s": 720,
+     "e": 732
+    }
+   ],
+   "from": 677,
+   "to": 732
+  },
+  {
+   "s": 733,
+   "e": 770,
+   "words": [
+    {
+     "w": "commands",
+     "s": 733,
+     "e": 747
+    },
+    {
+     "w": "in",
+     "s": 747,
+     "e": 751
+    },
+    {
+     "w": "the",
+     "s": 751,
+     "e": 753
+    },
+    {
+     "w": "background.",
+     "s": 753,
+     "e": 770
+    }
+   ],
+   "from": 730,
+   "to": 778
+  },
+  {
+   "s": 793,
+   "e": 829,
+   "words": [
+    {
+     "w": "That",
+     "s": 793,
+     "e": 798
+    },
+    {
+     "w": "can",
+     "s": 798,
+     "e": 802
+    },
+    {
+     "w": "still",
+     "s": 802,
+     "e": 809
+    },
+    {
+     "w": "take",
+     "s": 809,
+     "e": 816
+    },
+    {
+     "w": "time.",
+     "s": 816,
+     "e": 829
+    }
+   ],
+   "from": 790,
+   "to": 837
+  },
+  {
+   "s": 873,
+   "e": 920,
+   "words": [
+    {
+     "w": "Sam",
+     "s": 873,
+     "e": 881
+    },
+    {
+     "w": "only",
+     "s": 883,
+     "e": 890
+    },
+    {
+     "w": "needs",
+     "s": 891,
+     "e": 897
+    },
+    {
+     "w": "a",
+     "s": 897,
+     "e": 898
+    },
+    {
+     "w": "live",
+     "s": 899,
+     "e": 908
+    },
+    {
+     "w": "view.",
+     "s": 908,
+     "e": 920
+    }
+   ],
+   "from": 870,
+   "to": 928
+  },
+  {
+   "s": 944,
+   "e": 1015,
+   "words": [
+    {
+     "w": "For",
+     "s": 944,
+     "e": 947
+    },
+    {
+     "w": "playback",
+     "s": 947,
+     "e": 958
+    },
+    {
+     "w": "alone,",
+     "s": 958,
+     "e": 970
+    },
+    {
+     "w": "choose",
+     "s": 982,
+     "e": 993
+    },
+    {
+     "w": "Record",
+     "s": 993,
+     "e": 1002
+    },
+    {
+     "w": "Only.",
+     "s": 1002,
+     "e": 1015
+    }
+   ],
+   "from": 941,
+   "to": 1023
+  },
+  {
+   "s": 1038,
+   "e": 1137,
+   "words": [
+    {
+     "w": "To",
+     "s": 1038,
+     "e": 1040
+    },
+    {
+     "w": "watch",
+     "s": 1040,
+     "e": 1049
+    },
+    {
+     "w": "now",
+     "s": 1049,
+     "e": 1060
+    },
+    {
+     "w": "and",
+     "s": 1060,
+     "e": 1065
+    },
+    {
+     "w": "save",
+     "s": 1065,
+     "e": 1071
+    },
+    {
+     "w": "a",
+     "s": 1071,
+     "e": 1073
+    },
+    {
+     "w": "copy,",
+     "s": 1073,
+     "e": 1087
+    },
+    {
+     "w": "choose",
+     "s": 1098,
+     "e": 1104
+    },
+    {
+     "w": "Stream",
+     "s": 1104,
+     "e": 1119
+    },
+    {
+     "w": "and",
+     "s": 1122,
+     "e": 1125
+    },
+    {
+     "w": "Record.",
+     "s": 1125,
+     "e": 1137
+    }
+   ],
+   "from": 1035,
+   "to": 1145
+  },
+  {
+   "s": 1161,
+   "e": 1255,
+   "words": [
+    {
+     "w": "For",
+     "s": 1161,
+     "e": 1163
+    },
+    {
+     "w": "this",
+     "s": 1163,
+     "e": 1168
+    },
+    {
+     "w": "check,",
+     "s": 1168,
+     "e": 1178
+    },
+    {
+     "w": "select",
+     "s": 1190,
+     "e": 1201
+    },
+    {
+     "w": "Video",
+     "s": 1201,
+     "e": 1209
+    },
+    {
+     "w": "Start,",
+     "s": 1209,
+     "e": 1221
+    },
+    {
+     "w": "Stream",
+     "s": 1228,
+     "e": 1240
+    },
+    {
+     "w": "Only.",
+     "s": 1242,
+     "e": 1255
+    }
+   ],
+   "from": 1158,
+   "to": 1263
+  },
+  {
+   "s": 1278,
+   "e": 1308,
+   "words": [
+    {
+     "w": "Click",
+     "s": 1278,
+     "e": 1284
+    },
+    {
+     "w": "Send",
+     "s": 1285,
+     "e": 1293
+    },
+    {
+     "w": "once.",
+     "s": 1294,
+     "e": 1308
+    }
+   ],
+   "from": 1275,
+   "to": 1316
+  },
+  {
+   "s": 1358,
+   "e": 1424,
+   "words": [
+    {
+     "w": "Watch",
+     "s": 1358,
+     "e": 1366
+    },
+    {
+     "w": "the",
+     "s": 1366,
+     "e": 1368
+    },
+    {
+     "w": "video",
+     "s": 1369,
+     "e": 1377
+    },
+    {
+     "w": "camera",
+     "s": 1377,
+     "e": 1389
+    },
+    {
+     "w": "while",
+     "s": 1391,
+     "e": 1396
+    },
+    {
+     "w": "the",
+     "s": 1396,
+     "e": 1398
+    },
+    {
+     "w": "request",
+     "s": 1399,
+     "e": 1410
+    },
+    {
+     "w": "is",
+     "s": 1411,
+     "e": 1413
+    },
+    {
+     "w": "queued.",
+     "s": 1413,
+     "e": 1424
+    }
+   ],
+   "from": 1355,
+   "to": 1432
+  },
+  {
+   "s": 1448,
+   "e": 1507,
+   "words": [
+    {
+     "w": "In",
+     "s": 1448,
+     "e": 1451
+    },
+    {
+     "w": "Command",
+     "s": 1451,
+     "e": 1464
+    },
+    {
+     "w": "Queue,",
+     "s": 1464,
+     "e": 1474
+    },
+    {
+     "w": "the",
+     "s": 1487,
+     "e": 1490
+    },
+    {
+     "w": "same",
+     "s": 1490,
+     "e": 1501
+    },
+    {
+     "w": "row",
+     "s": 1502,
+     "e": 1507
+    }
+   ],
+   "from": 1445,
+   "to": 1507
+  },
+  {
+   "s": 1508,
+   "e": 1554,
+   "words": [
+    {
+     "w": "turns",
+     "s": 1508,
+     "e": 1517
+    },
+    {
+     "w": "green",
+     "s": 1517,
+     "e": 1529
+    },
+    {
+     "w": "when",
+     "s": 1529,
+     "e": 1532
+    },
+    {
+     "w": "it’s",
+     "s": 1532,
+     "e": 1536
+    },
+    {
+     "w": "processed.",
+     "s": 1536,
+     "e": 1554
+    }
+   ],
+   "from": 1505,
+   "to": 1562
+  },
+  {
+   "s": 1577,
+   "e": 1662,
+   "words": [
+    {
+     "w": "The",
+     "s": 1577,
+     "e": 1580
+    },
+    {
+     "w": "ring",
+     "s": 1580,
+     "e": 1588
+    },
+    {
+     "w": "can",
+     "s": 1589,
+     "e": 1593
+    },
+    {
+     "w": "still",
+     "s": 1594,
+     "e": 1599
+    },
+    {
+     "w": "be",
+     "s": 1599,
+     "e": 1602
+    },
+    {
+     "w": "spinning,",
+     "s": 1602,
+     "e": 1615
+    },
+    {
+     "w": "so",
+     "s": 1626,
+     "e": 1635
+    },
+    {
+     "w": "don’t",
+     "s": 1636,
+     "e": 1642
+    },
+    {
+     "w": "send",
+     "s": 1642,
+     "e": 1648
+    },
+    {
+     "w": "it",
+     "s": 1648,
+     "e": 1649
+    },
+    {
+     "w": "again.",
+     "s": 1650,
+     "e": 1662
+    }
+   ],
+   "from": 1574,
+   "to": 1670
+  },
+  {
+   "s": 1685,
+   "e": 1749,
+   "words": [
+    {
+     "w": "Wait",
+     "s": 1685,
+     "e": 1694
+    },
+    {
+     "w": "for",
+     "s": 1694,
+     "e": 1697
+    },
+    {
+     "w": "the",
+     "s": 1697,
+     "e": 1699
+    },
+    {
+     "w": "red",
+     "s": 1700,
+     "e": 1706
+    },
+    {
+     "w": "square",
+     "s": 1707,
+     "e": 1719
+    },
+    {
+     "w": "to",
+     "s": 1719,
+     "e": 1723
+    },
+    {
+     "w": "replace",
+     "s": 1724,
+     "e": 1733
+    },
+    {
+     "w": "the",
+     "s": 1733,
+     "e": 1735
+    },
+    {
+     "w": "camera.",
+     "s": 1736,
+     "e": 1749
+    }
+   ],
+   "from": 1682,
+   "to": 1757
+  },
+  {
+   "s": 1772,
+   "e": 1835,
+   "words": [
+    {
+     "w": "The",
+     "s": 1772,
+     "e": 1774
+    },
+    {
+     "w": "video",
+     "s": 1774,
+     "e": 1784
+    },
+    {
+     "w": "start",
+     "s": 1785,
+     "e": 1793
+    },
+    {
+     "w": "options",
+     "s": 1793,
+     "e": 1807
+    },
+    {
+     "w": "are",
+     "s": 1807,
+     "e": 1812
+    },
+    {
+     "w": "now",
+     "s": 1812,
+     "e": 1818
+    },
+    {
+     "w": "disabled.",
+     "s": 1819,
+     "e": 1835
+    }
+   ],
+   "from": 1769,
+   "to": 1843
+  },
+  {
+   "s": 1872,
+   "e": 1952,
+   "words": [
+    {
+     "w": "Open",
+     "s": 1872,
+     "e": 1881
+    },
+    {
+     "w": "Log",
+     "s": 1881,
+     "e": 1892
+    },
+    {
+     "w": "and",
+     "s": 1893,
+     "e": 1899
+    },
+    {
+     "w": "read",
+     "s": 1899,
+     "e": 1907
+    },
+    {
+     "w": "from",
+     "s": 1907,
+     "e": 1911
+    },
+    {
+     "w": "the",
+     "s": 1912,
+     "e": 1915
+    },
+    {
+     "w": "oldest",
+     "s": 1917,
+     "e": 1930
+    },
+    {
+     "w": "entry",
+     "s": 1931,
+     "e": 1940
+    },
+    {
+     "w": "upward.",
+     "s": 1940,
+     "e": 1952
+    }
+   ],
+   "from": 1869,
+   "to": 1960
+  },
+  {
+   "s": 1976,
+   "e": 2040,
+   "words": [
+    {
+     "w": "Find",
+     "s": 1976,
+     "e": 1983
+    },
+    {
+     "w": "the",
+     "s": 1983,
+     "e": 1985
+    },
+    {
+     "w": "request",
+     "s": 1985,
+     "e": 1997
+    },
+    {
+     "w": "ID",
+     "s": 1997,
+     "e": 2010
+    },
+    {
+     "w": "from",
+     "s": 2010,
+     "e": 2017
+    },
+    {
+     "w": "Command",
+     "s": 2017,
+     "e": 2029
+    },
+    {
+     "w": "Queue.",
+     "s": 2029,
+     "e": 2040
+    }
+   ],
+   "from": 1973,
+   "to": 2048
+  },
+  {
+   "s": 2064,
+   "e": 2119,
+   "words": [
+    {
+     "w": "A",
+     "s": 2064,
+     "e": 2066
+    },
+    {
+     "w": "push",
+     "s": 2066,
+     "e": 2073
+    },
+    {
+     "w": "notification",
+     "s": 2073,
+     "e": 2096
+    },
+    {
+     "w": "entry",
+     "s": 2096,
+     "e": 2105
+    },
+    {
+     "w": "shows",
+     "s": 2105,
+     "e": 2116
+    },
+    {
+     "w": "that",
+     "s": 2116,
+     "e": 2119
+    }
+   ],
+   "from": 2061,
+   "to": 2118
+  },
+  {
+   "s": 2119,
+   "e": 2160,
+   "words": [
+    {
+     "w": "the",
+     "s": 2119,
+     "e": 2121
+    },
+    {
+     "w": "phone",
+     "s": 2122,
+     "e": 2132
+    },
+    {
+     "w": "picked",
+     "s": 2132,
+     "e": 2138
+    },
+    {
+     "w": "up",
+     "s": 2139,
+     "e": 2141
+    },
+    {
+     "w": "the",
+     "s": 2142,
+     "e": 2144
+    },
+    {
+     "w": "request.",
+     "s": 2144,
+     "e": 2160
+    }
+   ],
+   "from": 2116,
+   "to": 2168
+  },
+  {
+   "s": 2182,
+   "e": 2250,
+   "words": [
+    {
+     "w": "Match",
+     "s": 2182,
+     "e": 2193
+    },
+    {
+     "w": "the",
+     "s": 2193,
+     "e": 2196
+    },
+    {
+     "w": "same",
+     "s": 2196,
+     "e": 2206
+    },
+    {
+     "w": "ID",
+     "s": 2206,
+     "e": 2220
+    },
+    {
+     "w": "on",
+     "s": 2221,
+     "e": 2226
+    },
+    {
+     "w": "the",
+     "s": 2226,
+     "e": 2228
+    },
+    {
+     "w": "server",
+     "s": 2228,
+     "e": 2237
+    },
+    {
+     "w": "entry.",
+     "s": 2238,
+     "e": 2250
+    }
+   ],
+   "from": 2179,
+   "to": 2258
+  },
+  {
+   "s": 2273,
+   "e": 2304,
+   "words": [
+    {
+     "w": "Now",
+     "s": 2273,
+     "e": 2282
+    },
+    {
+     "w": "check",
+     "s": 2283,
+     "e": 2289
+    },
+    {
+     "w": "the",
+     "s": 2289,
+     "e": 2291
+    },
+    {
+     "w": "picture.",
+     "s": 2291,
+     "e": 2304
+    }
+   ],
+   "from": 2270,
+   "to": 2312
+  },
+  {
+   "s": 2353,
+   "e": 2414,
+   "words": [
+    {
+     "w": "Open",
+     "s": 2353,
+     "e": 2361
+    },
+    {
+     "w": "Collects",
+     "s": 2361,
+     "e": 2373
+    },
+    {
+     "w": "and",
+     "s": 2375,
+     "e": 2380
+    },
+    {
+     "w": "look",
+     "s": 2380,
+     "e": 2385
+    },
+    {
+     "w": "for",
+     "s": 2385,
+     "e": 2387
+    },
+    {
+     "w": "the",
+     "s": 2388,
+     "e": 2390
+    },
+    {
+     "w": "Live",
+     "s": 2390,
+     "e": 2399
+    },
+    {
+     "w": "badge.",
+     "s": 2399,
+     "e": 2414
+    }
+   ],
+   "from": 2350,
+   "to": 2422
+  },
+  {
+   "s": 2436,
+   "e": 2486,
+   "words": [
+    {
+     "w": "The",
+     "s": 2436,
+     "e": 2438
+    },
+    {
+     "w": "picture",
+     "s": 2439,
+     "e": 2449
+    },
+    {
+     "w": "can",
+     "s": 2450,
+     "e": 2453
+    },
+    {
+     "w": "take",
+     "s": 2453,
+     "e": 2459
+    },
+    {
+     "w": "a",
+     "s": 2459,
+     "e": 2460
+    },
+    {
+     "w": "moment",
+     "s": 2461,
+     "e": 2470
+    },
+    {
+     "w": "to",
+     "s": 2470,
+     "e": 2473
+    },
+    {
+     "w": "appear.",
+     "s": 2474,
+     "e": 2486
+    }
+   ],
+   "from": 2433,
+   "to": 2494
+  },
+  {
+   "s": 2509,
+   "e": 2531,
+   "words": [
+    {
+     "w": "There",
+     "s": 2509,
+     "e": 2516
+    },
+    {
+     "w": "it",
+     "s": 2517,
+     "e": 2519
+    },
+    {
+     "w": "is!",
+     "s": 2519,
+     "e": 2531
+    }
+   ],
+   "from": 2506,
+   "to": 2541
+  },
+  {
+   "s": 2542,
+   "e": 2600,
+   "words": [
+    {
+     "w": "The",
+     "s": 2542,
+     "e": 2544
+    },
+    {
+     "w": "sign",
+     "s": 2544,
+     "e": 2556
+    },
+    {
+     "w": "is",
+     "s": 2557,
+     "e": 2561
+    },
+    {
+     "w": "swinging",
+     "s": 2561,
+     "e": 2576
+    },
+    {
+     "w": "from",
+     "s": 2576,
+     "e": 2583
+    },
+    {
+     "w": "one",
+     "s": 2583,
+     "e": 2589
+    },
+    {
+     "w": "bolt.",
+     "s": 2589,
+     "e": 2600
+    }
+   ],
+   "from": 2539,
+   "to": 2608
+  },
+  {
+   "s": 2623,
+   "e": 2672,
+   "words": [
+    {
+     "w": "Now",
+     "s": 2623,
+     "e": 2629
+    },
+    {
+     "w": "Sam",
+     "s": 2630,
+     "e": 2640
+    },
+    {
+     "w": "can",
+     "s": 2640,
+     "e": 2643
+    },
+    {
+     "w": "see",
+     "s": 2643,
+     "e": 2650
+    },
+    {
+     "w": "what",
+     "s": 2650,
+     "e": 2653
+    },
+    {
+     "w": "Kelly",
+     "s": 2653,
+     "e": 2661
+    },
+    {
+     "w": "meant.",
+     "s": 2662,
+     "e": 2672
+    }
+   ],
+   "from": 2620,
+   "to": 2680
+  },
+  {
+   "s": 2708,
+   "e": 2772,
+   "words": [
+    {
+     "w": "Open",
+     "s": 2708,
+     "e": 2716
+    },
+    {
+     "w": "Files",
+     "s": 2716,
+     "e": 2729
+    },
+    {
+     "w": "while",
+     "s": 2729,
+     "e": 2733
+    },
+    {
+     "w": "the",
+     "s": 2734,
+     "e": 2736
+    },
+    {
+     "w": "video",
+     "s": 2736,
+     "e": 2749
+    },
+    {
+     "w": "is",
+     "s": 2749,
+     "e": 2753
+    },
+    {
+     "w": "still",
+     "s": 2753,
+     "e": 2761
+    },
+    {
+     "w": "running.",
+     "s": 2762,
+     "e": 2772
+    }
+   ],
+   "from": 2705,
+   "to": 2780
+  },
+  {
+   "s": 2795,
+   "e": 2840,
+   "words": [
+    {
+     "w": "These",
+     "s": 2795,
+     "e": 2802
+    },
+    {
+     "w": "two",
+     "s": 2802,
+     "e": 2807
+    },
+    {
+     "w": "cards",
+     "s": 2808,
+     "e": 2823
+    },
+    {
+     "w": "and",
+     "s": 2824,
+     "e": 2828
+    },
+    {
+     "w": "the",
+     "s": 2828,
+     "e": 2830
+    },
+    {
+     "w": "rows",
+     "s": 2830,
+     "e": 2840
+    }
+   ],
+   "from": 2792,
+   "to": 2839
+  },
+  {
+   "s": 2840,
+   "e": 2896,
+   "words": [
+    {
+     "w": "below",
+     "s": 2840,
+     "e": 2851
+    },
+    {
+     "w": "show",
+     "s": 2851,
+     "e": 2860
+    },
+    {
+     "w": "the",
+     "s": 2860,
+     "e": 2863
+    },
+    {
+     "w": "same",
+     "s": 2863,
+     "e": 2874
+    },
+    {
+     "w": "two",
+     "s": 2874,
+     "e": 2880
+    },
+    {
+     "w": "uploads.",
+     "s": 2880,
+     "e": 2896
+    }
+   ],
+   "from": 2837,
+   "to": 2904
+  },
+  {
+   "s": 2920,
+   "e": 2945,
+   "words": [
+    {
+     "w": "Check",
+     "s": 2920,
+     "e": 2927
+    },
+    {
+     "w": "Date",
+     "s": 2928,
+     "e": 2934
+    },
+    {
+     "w": "Added.",
+     "s": 2934,
+     "e": 2945
+    }
+   ],
+   "from": 2917,
+   "to": 2953
+  },
+  {
+   "s": 2986,
+   "e": 3061,
+   "words": [
+    {
+     "w": "Both",
+     "s": 2986,
+     "e": 2993
+    },
+    {
+     "w": "files",
+     "s": 2994,
+     "e": 3007
+    },
+    {
+     "w": "arrived",
+     "s": 3008,
+     "e": 3021
+    },
+    {
+     "w": "well",
+     "s": 3021,
+     "e": 3028
+    },
+    {
+     "w": "before",
+     "s": 3029,
+     "e": 3036
+    },
+    {
+     "w": "this",
+     "s": 3037,
+     "e": 3041
+    },
+    {
+     "w": "stream",
+     "s": 3041,
+     "e": 3048
+    },
+    {
+     "w": "began.",
+     "s": 3048,
+     "e": 3061
+    }
+   ],
+   "from": 2983,
+   "to": 3069
+  },
+  {
+   "s": 3084,
+   "e": 3133,
+   "words": [
+    {
+     "w": "The",
+     "s": 3084,
+     "e": 3086
+    },
+    {
+     "w": "red",
+     "s": 3086,
+     "e": 3093
+    },
+    {
+     "w": "square",
+     "s": 3093,
+     "e": 3107
+    },
+    {
+     "w": "is",
+     "s": 3114,
+     "e": 3117
+    },
+    {
+     "w": "still",
+     "s": 3117,
+     "e": 3124
+    },
+    {
+     "w": "there.",
+     "s": 3124,
+     "e": 3133
+    }
+   ],
+   "from": 3081,
+   "to": 3141
+  },
+  {
+   "s": 3169,
+   "e": 3224,
+   "words": [
+    {
+     "w": "Back",
+     "s": 3169,
+     "e": 3177
+    },
+    {
+     "w": "in",
+     "s": 3177,
+     "e": 3182
+    },
+    {
+     "w": "Collects,",
+     "s": 3183,
+     "e": 3199
+    },
+    {
+     "w": "the",
+     "s": 3206,
+     "e": 3208
+    },
+    {
+     "w": "crosshair",
+     "s": 3209,
+     "e": 3224
+    }
+   ],
+   "from": 3166,
+   "to": 3223
+  },
+  {
+   "s": 3224,
+   "e": 3268,
+   "words": [
+    {
+     "w": "controls",
+     "s": 3224,
+     "e": 3240
+    },
+    {
+     "w": "location",
+     "s": 3240,
+     "e": 3254
+    },
+    {
+     "w": "tracking.",
+     "s": 3254,
+     "e": 3268
+    }
+   ],
+   "from": 3221,
+   "to": 3276
+  },
+  {
+   "s": 3291,
+   "e": 3383,
+   "words": [
+    {
+     "w": "Move",
+     "s": 3291,
+     "e": 3300
+    },
+    {
+     "w": "one",
+     "s": 3300,
+     "e": 3308
+    },
+    {
+     "w": "place",
+     "s": 3308,
+     "e": 3316
+    },
+    {
+     "w": "left",
+     "s": 3316,
+     "e": 3327
+    },
+    {
+     "w": "and",
+     "s": 3338,
+     "e": 3343
+    },
+    {
+     "w": "hover",
+     "s": 3344,
+     "e": 3356
+    },
+    {
+     "w": "over",
+     "s": 3356,
+     "e": 3361
+    },
+    {
+     "w": "the",
+     "s": 3361,
+     "e": 3364
+    },
+    {
+     "w": "red",
+     "s": 3364,
+     "e": 3370
+    },
+    {
+     "w": "square.",
+     "s": 3370,
+     "e": 3383
+    }
+   ],
+   "from": 3288,
+   "to": 3391
+  },
+  {
+   "s": 3406,
+   "e": 3482,
+   "words": [
+    {
+     "w": "When",
+     "s": 3406,
+     "e": 3410
+    },
+    {
+     "w": "the",
+     "s": 3410,
+     "e": 3412
+    },
+    {
+     "w": "tooltip",
+     "s": 3412,
+     "e": 3427
+    },
+    {
+     "w": "says",
+     "s": 3427,
+     "e": 3435
+    },
+    {
+     "w": "Stop",
+     "s": 3435,
+     "e": 3443
+    },
+    {
+     "w": "Video,",
+     "s": 3443,
+     "e": 3455
+    },
+    {
+     "w": "click",
+     "s": 3462,
+     "e": 3468
+    },
+    {
+     "w": "once.",
+     "s": 3468,
+     "e": 3482
+    }
+   ],
+   "from": 3403,
+   "to": 3490
+  },
+  {
+   "s": 3504,
+   "e": 3558,
+   "words": [
+    {
+     "w": "Wait",
+     "s": 3504,
+     "e": 3512
+    },
+    {
+     "w": "for",
+     "s": 3512,
+     "e": 3515
+    },
+    {
+     "w": "the",
+     "s": 3515,
+     "e": 3517
+    },
+    {
+     "w": "camera",
+     "s": 3517,
+     "e": 3528
+    },
+    {
+     "w": "icon",
+     "s": 3528,
+     "e": 3540
+    },
+    {
+     "w": "to",
+     "s": 3540,
+     "e": 3544
+    },
+    {
+     "w": "return.",
+     "s": 3544,
+     "e": 3558
+    }
+   ],
+   "from": 3501,
+   "to": 3566
+  },
+  {
+   "s": 3594,
+   "e": 3658,
+   "words": [
+    {
+     "w": "Collects",
+     "s": 3594,
+     "e": 3605
+    },
+    {
+     "w": "confirms",
+     "s": 3605,
+     "e": 3620
+    },
+    {
+     "w": "that",
+     "s": 3620,
+     "e": 3624
+    },
+    {
+     "w": "the",
+     "s": 3624,
+     "e": 3627
+    },
+    {
+     "w": "stream",
+     "s": 3627,
+     "e": 3640
+    },
+    {
+     "w": "has",
+     "s": 3640,
+     "e": 3646
+    },
+    {
+     "w": "stopped.",
+     "s": 3646,
+     "e": 3658
+    }
+   ],
+   "from": 3591,
+   "to": 3666
+  },
+  {
+   "s": 3681,
+   "e": 3775,
+   "words": [
+    {
+     "w": "Back",
+     "s": 3681,
+     "e": 3689
+    },
+    {
+     "w": "in",
+     "s": 3689,
+     "e": 3696
+    },
+    {
+     "w": "Command",
+     "s": 3696,
+     "e": 3707
+    },
+    {
+     "w": "Queue,",
+     "s": 3707,
+     "e": 3715
+    },
+    {
+     "w": "look",
+     "s": 3729,
+     "e": 3733
+    },
+    {
+     "w": "for",
+     "s": 3734,
+     "e": 3737
+    },
+    {
+     "w": "two",
+     "s": 3738,
+     "e": 3744
+    },
+    {
+     "w": "processed",
+     "s": 3745,
+     "e": 3758
+    },
+    {
+     "w": "commands.",
+     "s": 3758,
+     "e": 3775
+    }
+   ],
+   "from": 3678,
+   "to": 3783
+  },
+  {
+   "s": 3797,
+   "e": 3882,
+   "words": [
+    {
+     "w": "Video",
+     "s": 3797,
+     "e": 3805
+    },
+    {
+     "w": "Start",
+     "s": 3805,
+     "e": 3818
+    },
+    {
+     "w": "and",
+     "s": 3825,
+     "e": 3829
+    },
+    {
+     "w": "Video",
+     "s": 3829,
+     "e": 3839
+    },
+    {
+     "w": "Stop",
+     "s": 3839,
+     "e": 3849
+    },
+    {
+     "w": "each",
+     "s": 3852,
+     "e": 3856
+    },
+    {
+     "w": "have",
+     "s": 3856,
+     "e": 3861
+    },
+    {
+     "w": "their",
+     "s": 3861,
+     "e": 3865
+    },
+    {
+     "w": "own",
+     "s": 3865,
+     "e": 3870
+    },
+    {
+     "w": "ID.",
+     "s": 3870,
+     "e": 3882
+    }
+   ],
+   "from": 3794,
+   "to": 3890
+  },
+  {
+   "s": 3905,
+   "e": 3987,
+   "words": [
+    {
+     "w": "A",
+     "s": 3905,
+     "e": 3907
+    },
+    {
+     "w": "play",
+     "s": 3908,
+     "e": 3915
+    },
+    {
+     "w": "button",
+     "s": 3915,
+     "e": 3927
+    },
+    {
+     "w": "alone",
+     "s": 3930,
+     "e": 3941
+    },
+    {
+     "w": "doesn’t",
+     "s": 3942,
+     "e": 3950
+    },
+    {
+     "w": "confirm",
+     "s": 3950,
+     "e": 3960
+    },
+    {
+     "w": "a",
+     "s": 3961,
+     "e": 3962
+    },
+    {
+     "w": "saved",
+     "s": 3962,
+     "e": 3972
+    },
+    {
+     "w": "recording.",
+     "s": 3972,
+     "e": 3987
+    }
+   ],
+   "from": 3902,
+   "to": 3995
+  },
+  {
+   "s": 4011,
+   "e": 4104,
+   "words": [
+    {
+     "w": "For",
+     "s": 4011,
+     "e": 4014
+    },
+    {
+     "w": "live",
+     "s": 4014,
+     "e": 4021
+    },
+    {
+     "w": "video",
+     "s": 4021,
+     "e": 4034
+    },
+    {
+     "w": "and",
+     "s": 4034,
+     "e": 4039
+    },
+    {
+     "w": "playback,",
+     "s": 4039,
+     "e": 4055
+    },
+    {
+     "w": "choose",
+     "s": 4062,
+     "e": 4071
+    },
+    {
+     "w": "Stream",
+     "s": 4071,
+     "e": 4085
+    },
+    {
+     "w": "and",
+     "s": 4088,
+     "e": 4093
+    },
+    {
+     "w": "Record.",
+     "s": 4093,
+     "e": 4104
+    }
+   ],
+   "from": 4008,
+   "to": 4112
+  }
+ ]
+}
