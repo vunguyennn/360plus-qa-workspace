@@ -1,0 +1,972 @@
+{
+  "voice": "en-US-AvaMultilingualNeural",
+  "rate": "+10%",
+  "scenes": [
+    {
+      "id": "shot-01",
+      "title": "A loose sign at Gate 3",
+      "pre": 0.5,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Kelly spots a loose sign at Gate Three."
+        },
+        {
+          "text": "Sam wants to see it live and check the records afterward."
+        },
+        {
+          "text": "In 360° Plus, each of four tabs answers a different question."
+        }
+      ]
+    },
+    {
+      "id": "shot-02",
+      "title": "Choose the right phone",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Under Manage, open Devices and select Kelly’s Smartphone."
+        },
+        {
+          "text": "Expand Command at the top and Command Queue below it."
+        },
+        {
+          "text": "Open Step 1: Choose Command Type and check any preset values."
+        },
+        {
+          "text": "If a parameter is missing, select it before sending."
+        },
+        {
+          "text": "Hover over the question mark for help when available."
+        }
+      ]
+    },
+    {
+      "id": "shot-03",
+      "title": "Read the seven shortcuts",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "You can also use the shortcuts above the tabs."
+        },
+        {
+          "text": "Read from left to right: photo, audio, video, tracking and vibrate."
+        },
+        {
+          "text": "The last two symbols are a pair of arrows and a three-dot menu."
+        },
+        {
+          "text": "Check the tooltip before clicking, especially when Filter moves the group."
+        }
+      ]
+    },
+    {
+      "id": "shot-04",
+      "title": "A command is still waiting",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "If the iPhone app is in the background, the request stays queued."
+        },
+        {
+          "text": "Kelly opens the app so it can receive the command."
+        },
+        {
+          "text": "Android can process a request in the background, though timing varies."
+        },
+        {
+          "text": "Return to the web and check the same request ID."
+        }
+      ]
+    },
+    {
+      "id": "shot-05",
+      "title": "Read Command Queue",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Search Command Queue by command name or queue ID."
+        },
+        {
+          "text": "Yellow means queued, green means processed, and red means expired."
+        },
+        {
+          "text": "The queue updates automatically, so follow the same ID as it changes."
+        },
+        {
+          "text": "Processed alone cannot confirm what happened on the phone."
+        }
+      ]
+    },
+    {
+      "id": "shot-06",
+      "title": "Export command history",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Use the download arrow to export the queue as CSV or Excel."
+        },
+        {
+          "text": "Time follows Date and uses a twelve-hour clock."
+        },
+        {
+          "text": "Archived, inactive or deleted phones still allow history review and export."
+        },
+        {
+          "text": "They block new commands."
+        }
+      ]
+    },
+    {
+      "id": "shot-07",
+      "title": "Audio Start (Record Only)",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "To listen later, choose Audio Start, Record Only."
+        },
+        {
+          "text": "The phone records audio without a live feed."
+        },
+        {
+          "text": "After stopping, find the recording in Collects and play it."
+        }
+      ]
+    },
+    {
+      "id": "shot-08",
+      "title": "Audio Start (Stream Only)",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Audio Start, Stream Only lets Sam listen live."
+        },
+        {
+          "text": "A ring around the microphone shows a pending request."
+        },
+        {
+          "text": "Match ID seven hundred to StartOnlyAudio in Log."
+        },
+        {
+          "text": "The request alone cannot prove that Sam heard sound."
+        }
+      ]
+    },
+    {
+      "id": "shot-09",
+      "title": "Audio Start (Stream and Record)",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Choose Audio Start, Stream and Record when both outcomes matter."
+        },
+        {
+          "text": "Confirm that Sam hears the live audio."
+        },
+        {
+          "text": "After stopping, open the saved recording separately."
+        }
+      ]
+    },
+    {
+      "id": "shot-10",
+      "title": "Audio Stop",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Audio Stop ends an active audio session."
+        },
+        {
+          "text": "It can be unavailable when there is no audio session to stop."
+        },
+        {
+          "text": "A muted player only tells you about playback sound."
+        }
+      ]
+    },
+    {
+      "id": "shot-11",
+      "title": "Boss Mode (Black) - Enable",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Boss Mode Black enables the black-screen version of Boss Mode."
+        },
+        {
+          "text": "The menu confirms the command name."
+        },
+        {
+          "text": "The exact appearance and exit steps on this iPhone remain unverified."
+        }
+      ]
+    },
+    {
+      "id": "shot-12",
+      "title": "Boss Mode - Enable",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Boss Mode covers the app interface on the phone."
+        },
+        {
+          "text": "Older instructions describe a PIN to return."
+        },
+        {
+          "text": "Check the instructions for this device before using it."
+        }
+      ]
+    },
+    {
+      "id": "shot-13",
+      "title": "Camera - Toggle",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Camera Toggle switches between the front and rear cameras."
+        },
+        {
+          "text": "It stays available during the example video stream."
+        },
+        {
+          "text": "Check the new view or look for the event in Log."
+        }
+      ]
+    },
+    {
+      "id": "shot-14",
+      "title": "Cancel SOS",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Cancel SOS requests an end to the identified emergency event."
+        },
+        {
+          "text": "Confirm the device and event before considering it."
+        },
+        {
+          "text": "SRA workspaces hide this command."
+        },
+        {
+          "text": "SOS Cancellation Only allows cancellation on resolution without granting full device control."
+        }
+      ]
+    },
+    {
+      "id": "shot-15",
+      "title": "Delete Files from Device",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Delete Files from Device asks the phone for its file list."
+        },
+        {
+          "text": "If the device is unreachable, wait for it to reconnect."
+        },
+        {
+          "text": "Review the selected names before any confirmation."
+        },
+        {
+          "text": "Sam chooses Cancel to keep every file."
+        }
+      ]
+    },
+    {
+      "id": "shot-16",
+      "title": "Log File Upload",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Log File Upload asks the app to upload a diagnostic file."
+        },
+        {
+          "text": "Export in Log saves event rows instead."
+        },
+        {
+          "text": "Check the filename and upload time before linking a file to a request."
+        }
+      ]
+    },
+    {
+      "id": "shot-17",
+      "title": "Photo - Collect",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Photo Collect requests one still image."
+        },
+        {
+          "text": "Find it in Collects by its capture time."
+        },
+        {
+          "text": "During the example video stream, both photo controls are disabled."
+        }
+      ]
+    },
+    {
+      "id": "shot-18",
+      "title": "Remote Wipe",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Remote Wipe permanently removes collected data from the phone."
+        },
+        {
+          "text": "It also unregisters the app."
+        },
+        {
+          "text": "The confirmation requires the device name."
+        },
+        {
+          "text": "This is different from a factory reset."
+        }
+      ]
+    },
+    {
+      "id": "shot-19",
+      "title": "Unregister",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Unregister disconnects the app’s registration from the system."
+        },
+        {
+          "text": "The command name alone says nothing about deleting data."
+        },
+        {
+          "text": "To use the app again, register it again."
+        }
+      ]
+    },
+    {
+      "id": "shot-20",
+      "title": "Vibrate",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Vibrate asks the phone to vibrate."
+        },
+        {
+          "text": "A green queue entry confirms processing."
+        },
+        {
+          "text": "Ask Kelly whether she actually felt the vibration."
+        }
+      ]
+    },
+    {
+      "id": "shot-21",
+      "title": "Get Last Known Position",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Get Last Known Position requests the most recent location the phone knows."
+        },
+        {
+          "text": "Read the timestamp beside the pin."
+        },
+        {
+          "text": "An older location may no longer match Kelly’s position."
+        }
+      ]
+    },
+    {
+      "id": "shot-22",
+      "title": "Live Tracking - Start",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Live Tracking Start requests repeated location updates."
+        },
+        {
+          "text": "Choose a duration in Command or use the tracking shortcut."
+        },
+        {
+          "text": "A timed session sends a stop request when the duration ends."
+        },
+        {
+          "text": "Until Stopped keeps tracking active until you stop it."
+        }
+      ]
+    },
+    {
+      "id": "shot-23",
+      "title": "Live Tracking - Stop",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Live Tracking Stop ends location tracking."
+        },
+        {
+          "text": "Read the crosshair tooltip before clicking."
+        },
+        {
+          "text": "Only Live Tracking limits control to this feature."
+        },
+        {
+          "text": "One missing location report cannot prove the session ended."
+        }
+      ]
+    },
+    {
+      "id": "shot-24",
+      "title": "Video Start (Record Only)",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "For later review, use Video Start, Record Only."
+        },
+        {
+          "text": "After stopping, find the matching video in Collects."
+        },
+        {
+          "text": "Play it to verify the recording."
+        }
+      ]
+    },
+    {
+      "id": "shot-25",
+      "title": "Video Start (Stream and Record)",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Video Start, Stream and Record gives you a live feed and a recording."
+        },
+        {
+          "text": "Confirm the live picture first."
+        },
+        {
+          "text": "After the session, verify playback of the saved video."
+        }
+      ]
+    },
+    {
+      "id": "shot-26",
+      "title": "Video Start (Stream Only)",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Sam only needs to see the loose sign now."
+        },
+        {
+          "text": "Select Video Start, Stream Only and click Send once."
+        },
+        {
+          "text": "Follow request seven hundred and one from Queued to Processed."
+        },
+        {
+          "text": "The camera ring may still be spinning."
+        },
+        {
+          "text": "Wait for the red square before using the toolbar again."
+        }
+      ]
+    },
+    {
+      "id": "shot-27",
+      "title": "Controls during live video",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Reopen the command menu while video is active."
+        },
+        {
+          "text": "Audio commands, Photo Collect and all three video starts are gray."
+        },
+        {
+          "text": "Video Stop remains available, along with Camera Toggle and Log File Upload."
+        },
+        {
+          "text": "Sam leaves the stream running and opens Log."
+        }
+      ]
+    },
+    {
+      "id": "shot-28",
+      "title": "The phone’s activity history",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "The Log tab keeps a history of activity for this device."
+        },
+        {
+          "text": "When Kelly’s phone reports a new location, Log records the update."
+        },
+        {
+          "text": "When Sam sends a command, the request also appears here."
+        },
+        {
+          "text": "Log also records changes to the phone’s configuration."
+        },
+        {
+          "text": "Read the timestamps to see what happened first."
+        },
+        {
+          "text": "Use Command Queue to check the status of a particular request."
+        }
+      ]
+    },
+    {
+      "id": "shot-29",
+      "title": "Read a Log entry",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "To investigate an event, start with the messages to and from this phone."
+        },
+        {
+          "text": "Direction shows which way a message traveled, and Type identifies the event."
+        },
+        {
+          "text": "Read Created for the time and Description for the request ID."
+        },
+        {
+          "text": "Some request rows leave Direction and Type blank."
+        },
+        {
+          "text": "Use Pause to hold the view, then Resume to follow new events."
+        }
+      ]
+    },
+    {
+      "id": "shot-30",
+      "title": "Trace the video request",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Search for the video request ID from Command Queue."
+        },
+        {
+          "text": "Start at the bottom with the request at six forty-two and eight seconds."
+        },
+        {
+          "text": "The phone picked up the push message one second later."
+        },
+        {
+          "text": "At fifteen seconds, match the same ID on the server entry."
+        },
+        {
+          "text": "Open Collects to see whether a picture arrives."
+        }
+      ]
+    },
+    {
+      "id": "shot-31",
+      "title": "Find one incoming SMS",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "For an incoming text, open Filter and choose SMS."
+        },
+        {
+          "text": "Set Direction to Incoming and select the start and end dates."
+        },
+        {
+          "text": "Type can include more than one event type."
+        },
+        {
+          "text": "Check the filter count and look for the matching message."
+        }
+      ]
+    },
+    {
+      "id": "shot-32",
+      "title": "Recover missing results",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "With archive access, Status initially shows Active."
+        },
+        {
+          "text": "Choose Archived to isolate archived entries, or clear Status to show both."
+        },
+        {
+          "text": "Clear All removes the filter conditions."
+        },
+        {
+          "text": "On an empty result, try Clear Filters."
+        },
+        {
+          "text": "An empty table hides pagination and disables Export."
+        }
+      ]
+    },
+    {
+      "id": "shot-33",
+      "title": "Archive and restore logs",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Archive keeps the original log content."
+        },
+        {
+          "text": "Use a row menu for one entry or select several for a bulk action."
+        },
+        {
+          "text": "If one of two selected rows is already archived, only one changes."
+        },
+        {
+          "text": "Check the counts, then use Undo while it is visible."
+        },
+        {
+          "text": "Later, filter for archived rows and choose Restore."
+        }
+      ]
+    },
+    {
+      "id": "shot-34",
+      "title": "Export the right log rows",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Use the download arrow to export the current log."
+        },
+        {
+          "text": "Internal exports may include archived rows when permissions and filters allow."
+        },
+        {
+          "text": "Sanitized exports always exclude those rows."
+        },
+        {
+          "text": "Check whether the exported file includes Status."
+        }
+      ]
+    },
+    {
+      "id": "shot-35",
+      "title": "Wait for the live picture",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Open Collects and find the Live tile above the dated groups."
+        },
+        {
+          "text": "The player can stay black for a moment."
+        },
+        {
+          "text": "There it is! Sam can see the sign swinging from one bolt."
+        },
+        {
+          "text": "The muted speaker describes player sound, not an audio stop command."
+        }
+      ]
+    },
+    {
+      "id": "shot-36",
+      "title": "Recognize media types",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "In Grid, group the captures by date and read each time."
+        },
+        {
+          "text": "Two items can share the same minute."
+        },
+        {
+          "text": "A still image and a video thumbnail with Play represent different media."
+        },
+        {
+          "text": "A waveform with Play identifies audio."
+        },
+        {
+          "text": "Live marks a stream, while SOS identifies an emergency context."
+        }
+      ]
+    },
+    {
+      "id": "shot-37",
+      "title": "Find a saved capture",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Use Grid when you remember the picture."
+        },
+        {
+          "text": "Switch to List to compare creation time, device, type and address."
+        },
+        {
+          "text": "Search by keyword and narrow the date range when available."
+        },
+        {
+          "text": "The first close action clears your keyword, and the next closes the empty bar."
+        },
+        {
+          "text": "List remembers your page size."
+        }
+      ]
+    },
+    {
+      "id": "shot-38",
+      "title": "Inspect a saved video",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Open the earlier video and press Play."
+        },
+        {
+          "text": "In Info, check the phone, creation time and capture address."
+        },
+        {
+          "text": "The phone’s current marker can move away from the recording location."
+        },
+        {
+          "text": "Use Remarks for comments about this capture."
+        },
+        {
+          "text": "Some deployments still show Add Note."
+        }
+      ]
+    },
+    {
+      "id": "shot-39",
+      "title": "Locate a missing recording",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "First, check whether the selected mode included recording."
+        },
+        {
+          "text": "Then inspect Collects Location under Files and Transfer in Config."
+        },
+        {
+          "text": "This read-only destination reaches the phone at sign-in."
+        },
+        {
+          "text": "Without sign-in, the original project or subsite receives the media."
+        },
+        {
+          "text": "The original destination also applies if access is lost or the target becomes inactive."
+        }
+      ]
+    },
+    {
+      "id": "shot-40",
+      "title": "Download selected captures",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Select one or more captures and review the download options."
+        },
+        {
+          "text": "Your workspace may enable hashing and encryption by default."
+        },
+        {
+          "text": "If encryption stays on, set a password for the ZIP archive."
+        }
+      ]
+    },
+    {
+      "id": "shot-41",
+      "title": "Read the Files tab",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Open Files while the red square is still visible."
+        },
+        {
+          "text": "The two cards and the two rows describe the same two uploads."
+        },
+        {
+          "text": "Read the full names and Date Added in the table."
+        },
+        {
+          "text": "Both files arrived before the video session began."
+        },
+        {
+          "text": "A faded ZIP row with a blue ring means the upload is still running."
+        }
+      ]
+    },
+    {
+      "id": "shot-42",
+      "title": "Find files by name or tag",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Use the search box inside Files to search this phone."
+        },
+        {
+          "text": "The plus sign in Tags adds a tag."
+        },
+        {
+          "text": "Select multiple rows to tag them together, or remove a tag from one file."
+        },
+        {
+          "text": "Search for Field to find the tagged file again."
+        },
+        {
+          "text": "Filter by Audio, Documents, Images or Videos."
+        }
+      ]
+    },
+    {
+      "id": "shot-43",
+      "title": "Check file retention",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Type identifies the format, and Size shows how much space the file uses."
+        },
+        {
+          "text": "Date Added tells you when the file arrived."
+        },
+        {
+          "text": "For an active phone, Purge Date is blank."
+        },
+        {
+          "text": "For archived or inactive phones with retention, add the retention period to Date Added."
+        }
+      ]
+    },
+    {
+      "id": "shot-44",
+      "title": "Open and edit file details",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Expand a file row to see its details."
+        },
+        {
+          "text": "When permitted, use Edit Details to update the name, description or location."
+        },
+        {
+          "text": "Choose No Location, Current Location or Custom Location."
+        },
+        {
+          "text": "For a custom location, enter an address or coordinates."
+        },
+        {
+          "text": "Evidence files from the app cannot be edited."
+        }
+      ]
+    },
+    {
+      "id": "shot-45",
+      "title": "Which copy will change?",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Download gives Sam a copy of the file."
+        },
+        {
+          "text": "Delete here affects the web file."
+        },
+        {
+          "text": "To work with files on the phone, use the separate Delete Files from Device command."
+        },
+        {
+          "text": "For this walkthrough, leave both copies in place."
+        }
+      ]
+    },
+    {
+      "id": "shot-46",
+      "title": "Video Stop",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "In Collects, hover over the red square one place left of tracking."
+        },
+        {
+          "text": "Check that the tooltip says Stop Video, then click once."
+        },
+        {
+          "text": "This sends the Video Stop command."
+        },
+        {
+          "text": "Wait for the camera icon and the message that the stream has stopped."
+        }
+      ]
+    },
+    {
+      "id": "shot-47",
+      "title": "Verify Start and Stop",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Return to Command Queue and find both processed entries."
+        },
+        {
+          "text": "Start has ID seven hundred and one."
+        },
+        {
+          "text": "Stop has a separate ID, seven hundred and two."
+        },
+        {
+          "text": "A Play icon after a refresh does not prove the video was saved."
+        },
+        {
+          "text": "Choose Stream and Record when you need both outcomes."
+        }
+      ]
+    },
+    {
+      "id": "shot-48",
+      "title": "Four tabs, four questions",
+      "pre": 0.3,
+      "post": 3,
+      "cues": [
+        {
+          "text": "Use Command to see what you sent and track its status."
+        },
+        {
+          "text": "Read Log to follow the messages."
+        },
+        {
+          "text": "Open Collects for live or saved media."
+        },
+        {
+          "text": "Check Files for uploads from the phone."
+        },
+        {
+          "text": "Kelly and Sam have seen the loose sign and confirmed the stream has ended."
+        }
+      ]
+    }
+  ]
+}

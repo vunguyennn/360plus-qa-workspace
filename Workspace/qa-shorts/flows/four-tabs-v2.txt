@@ -1,0 +1,337 @@
+A loose sign at Gate 3|0|1, 22–23|gate|Can Sam see the sign?|One phone, four tabs|Command → Log|Collects → Files|Kelly’s Smartphone
+Kelly spots a loose sign at Gate Three.
+Sam wants to see it live and check the records afterward.
+In 360° Plus, each of four tabs answers a different question.
+Mở bằng tấm biển đung đưa. Kelly nâng điện thoại, ba chấm tín hiệu chạy sang laptop của Sam. Lần lượt sáng bốn tab.
+
+Choose the right phone|1|2, 17, 23|table|Which phone is this?|Check the name first|Manage › Devices|Kelly’s Smartphone|Command • Command Queue
+Under Manage, open Devices and select Kelly’s Smartphone.
+Expand Command at the top and Command Queue below it.
+Open Step 1: Choose Command Type and check any preset values.
+If a parameter is missing, select it before sending.
+Hover over the question mark for help when available.
+Phóng tên thiết bị trước khi mở Step 1. Chỉ hai vùng có thể thu gọn, dấu hỏi và các tham số. Danh sách 21 lệnh thuộc máy mẫu trong PDF, có thể khác theo thiết bị, quyền và workspace.
+
+Read the seven shortcuts|1|23, 29–32, 40|toolbar|Which button is video?|Check the tooltip|Photo • Audio • Video|Tracking • Vibrate|Two arrows • More
+You can also use the shortcuts above the tabs.
+Read from left to right: photo, audio, video, tracking and vibrate.
+The last two symbols are a pair of arrows and a three-dot menu.
+Check the tooltip before clicking, especially when Filter moves the group.
+Dừng con trỏ ở vị trí 3 và 4 để so sánh. Không gán lệnh cho biểu tượng hai mũi tên khi chưa xác nhận tooltip. Không bấm thử các nút khác.
+
+A command is still waiting|1|24|phones|Why is it queued?|Check the app|iOS • Open the app|Android • Background possible|Match the same ID
+If the iPhone app is in the background, the request stays queued.
+Kelly opens the app so it can receive the command.
+Android can process a request in the background, though timing varies.
+Return to the web and check the same request ID.
+Hai điện thoại minh họa đặt cạnh nhau. Giữ nhãn vàng phía iOS tới lúc Kelly mở ứng dụng. Không suy diễn trường hợp Android bị buộc dừng.
+
+Read Command Queue|1|4, 18, 38|queue|Which request changed?|Follow one ID|700 • Queued|700 • Processed|Expired • Time ran out
+Search Command Queue by command name or queue ID.
+Yellow means queued, green means processed, and red means expired.
+The queue updates automatically, so follow the same ID as it changes.
+Processed alone cannot confirm what happened on the phone.
+Tách ví dụ âm thanh 700 lúc 6:28 khỏi video 701 lúc 6:42. Cho một hàng đổi màu tại chỗ. Expired là trạng thái tham khảo riêng.
+
+Export command history|1|4|table|Can I keep the history?|CSV or Excel|Search by command or ID|Export CSV • Excel|Date → Time • 12-hour
+Use the download arrow to export the queue as CSV or Excel.
+Time follows Date and uses a twelve-hour clock.
+Archived, inactive or deleted phones still allow history review and export.
+They block new commands.
+Mở menu xuất và soi hai cột Date, Time. Đặt biểu tượng khóa bên cạnh lệnh gửi mới cho ba trạng thái máy.
+
+1|2|3, 25, 41|audio|Listen again later?|Record Only|Microphone|Saved audio|Collects • Playback
+To listen later, choose Audio Start, Record Only.
+The phone records audio without a live feed.
+After stopping, find the recording in Collects and play it.
+Vẽ sóng âm chạy vào thẻ lưu. Làm mờ tai nghe trực tiếp, rồi chỉ ô sóng âm có nút Play.
+
+2|2|4, 6, 25, 38, 41|audio|Listen right now?|Stream Only|Microphone • Waiting|Queue ID 700|Log • StartOnlyAudio 0
+Audio Start, Stream Only lets Sam listen live.
+A ring around the microphone shows a pending request.
+Match ID seven hundred to StartOnlyAudio in Log.
+The request alone cannot prove that Sam heard sound.
+Nối vòng chờ ở micro với hàng Queued rồi Log cùng ID. Sau đó mới hiện Processed. Không hứa có bản lưu và không mô phỏng nút dừng âm thanh.
+
+3|2|3, 25, 41|audio|Need both outcomes?|Stream and Record|Listen live|Save a recording|Verify each separately
+Choose Audio Start, Stream and Record when both outcomes matter.
+Confirm that Sam hears the live audio.
+After stopping, open the saved recording separately.
+Tách sóng âm thành hai nhánh đến tai nghe và thư viện. Bật dấu kiểm độc lập sau từng lần xác minh.
+
+4|2|3, 25, 38, 41|audio|End the audio session?|Audio Stop|Active audio session|Audio Stop|Check that audio ends
+Audio Stop ends an active audio session.
+It can be unavailable when there is no audio session to stop.
+A muted player only tells you about playback sound.
+Chuyển sóng âm về đường ngang. Hiện dòng Audio Stop mờ trong ví dụ đang phát video. Không dùng ô vuông đỏ của video để đại diện cho âm thanh.
+
+5|3|25, 41|phone|Which display mode?|Black screen|Boss Mode (Black)|Enable|Display example only
+Boss Mode Black enables the black-screen version of Boss Mode.
+The menu confirms the command name.
+The exact appearance and exit steps on this iPhone remain unverified.
+Đưa điện thoại về hình minh họa màn hình tối. Giữ nhãn lệnh và ghi chú chưa xác minh, không dựng trình tự thoát.
+
+6|3|25, 41|phone|Hide the app screen?|Boss Mode|Standard variant|App interface covered|Check the device guide
+Boss Mode covers the app interface on the phone.
+Older instructions describe a PIN to return.
+Check the instructions for this device before using it.
+Đặt hai tên Boss Mode cạnh nhau, nhấn mạnh biến thể thường. Không minh họa mã PIN hay khẳng định cách thoát của máy mẫu.
+
+7|3|26, 32, 42|gate|Wrong camera facing us?|Switch cameras|Front camera|Rear camera|Check the picture or Log
+Camera Toggle switches between the front and rear cameras.
+It stays available during the example video stream.
+Check the new view or look for the event in Log.
+Minh họa đổi góc từ Kelly sang biển báo bằng hai khung độc lập. Chọn tên lệnh trong danh mục, không gán nó cho nút số 6.
+
+8|3|5, 26, 42|alert|Which SOS event?|Confirm the event|Cancel SOS|SRA • Hidden|SOS Cancellation Only
+Cancel SOS requests an end to the identified emergency event.
+Confirm the device and event before considering it.
+SRA workspaces hide this command.
+SOS Cancellation Only allows cancellation on resolution without granting full device control.
+Đặt tên thiết bị và mã tình huống mẫu cạnh nhau. Chỉ minh họa quyền và phạm vi, không bấm hủy hay dựng thông báo thành công.
+
+9|3|5, 15, 26, 42|files|Where is the file?|On the phone|Device file list|Review selected names|Cancel • Keep all files
+Delete Files from Device asks the phone for its file list.
+If the device is unreachable, wait for it to reconnect.
+Review the selected names before any confirmation.
+Sam chooses Cancel to keep every file.
+Hiện danh sách có ô chọn nhiều tệp, không đánh dấu tệp nào. Dừng ở Cancel. So sánh với Delete trên Files của web.
+
+13|3|15, 27, 35, 43|files|Need a diagnostic file?|Request an upload|Phone log file|Log File Upload|Check name and time
+Log File Upload asks the app to upload a diagnostic file.
+Export in Log saves event rows instead.
+Check the filename and upload time before linking a file to a request.
+Cho hai luồng song song từ điện thoại và bảng Log. Hai tệp cũ trong Files không phải bằng chứng lệnh này tạo ra chúng.
+
+14|3|3, 27, 32, 43|gate|Just one image?|Photo - Collect|Take one photo|Collects • Capture time|Disabled during video
+Photo Collect requests one still image.
+Find it in Collects by its capture time.
+During the example video stream, both photo controls are disabled.
+Dừng chuyển động biển báo ở một ảnh. Đối chiếu giờ chụp rồi làm mờ lệnh và biểu tượng máy ảnh khi video đang chạy.
+
+15|3|5, 27, 43|alert|What would be erased?|Permanent action|Collected data removed|App unregistered|Device name required
+Remote Wipe permanently removes collected data from the phone.
+It also unregisters the app.
+The confirmation requires the device name.
+This is different from a factory reset.
+Khung cảnh báo đỏ. Để trống ô tên máy và dừng trước xác nhận. Không mô phỏng kết quả xóa.
+
+16|3|27, 43|phone|End the registration?|Unregister|Remove registration|Data deletion unconfirmed|Register again to resume
+Unregister disconnects the app’s registration from the system.
+The command name alone says nothing about deleting data.
+To use the app again, register it again.
+Minh họa tháo đường nối đăng ký bằng sơ đồ. Đối chiếu Remote Wipe mà không đưa ra kết luận về dữ liệu sau Unregister.
+
+17|3|27, 44|phone|Did the phone vibrate?|Ask Kelly to check|Vibrate|Queue • Processed|Physical confirmation
+Vibrate asks the phone to vibrate.
+A green queue entry confirms processing.
+Ask Kelly whether she actually felt the vibration.
+Cho điện thoại rung bằng nét chuyển động minh họa. Đặt dấu hỏi bên Kelly đến khi có phản hồi, không suy diễn từ Processed.
+
+10|4|26, 42|map|How recent is this pin?|Last known position|One location|Read the timestamp|May be out of date
+Get Last Known Position requests the most recent location the phone knows.
+Read the timestamp beside the pin.
+An older location may no longer match Kelly’s position.
+Đánh dấu một ghim cùng thời gian ghi nhận. Đặt đồng hồ hiện tại kế bên để thấy độ trễ.
+
+11|4|26, 29, 42|map|Follow movement over time?|Choose a duration|Until Stopped|5, 15, 30 or 45 minutes|1, 2, 3 or 4 hours
+Live Tracking Start requests repeated location updates.
+Choose a duration in Command or use the tracking shortcut.
+A timed session sends a stop request when the duration ends.
+Until Stopped keeps tracking active until you stop it.
+Nối các ghim thành lộ trình. Hiện đủ chín lựa chọn thời lượng, dừng ở 15 Minutes làm ví dụ. Phân biệt theo dõi vị trí với phát hình.
+
+12|4|26, 29, 43|map|Stop location updates?|Use the crosshair|Stop Live Tracking|Only Live Tracking|Check the session
+Live Tracking Stop ends location tracking.
+Read the crosshair tooltip before clicking.
+Only Live Tracking limits control to this feature.
+One missing location report cannot prove the session ended.
+Soi vị trí thứ 4 có tooltip Stop Live Tracking. Đặt cạnh ô đỏ ở vị trí 3 và chỉ rõ hai phiên khác nhau.
+
+18|5|3, 28, 44|gate|Watch it later?|Record Only|Video recording|No live stream|Collects • Verify playback
+For later review, use Video Start, Record Only.
+After stopping, find the matching video in Collects.
+Play it to verify the recording.
+Đóng khung biển báo thành hình thu nhỏ có mốc thời gian, không gắn nhãn Live. Đây là tình huống so sánh riêng.
+
+20|5|3, 28, 37, 44|gate|Watch now and later?|Stream and Record|Live view|Saved video|Two separate checks
+Video Start, Stream and Record gives you a live feed and a recording.
+Confirm the live picture first.
+After the session, verify playback of the saved video.
+Chia màn hình thành Live và bản ghi. Mỗi kết quả có một dấu kiểm riêng sau khi xác minh.
+
+19|5|23, 28, 31–32, 44|video|What does Sam need now?|Stream Only|Step 1 • Video Start|Send once|701 • Queued → Processed
+Sam only needs to see the loose sign now.
+Select Video Start, Stream Only and click Send once.
+Follow request seven hundred and one from Queued to Processed.
+The camera ring may still be spinning.
+Wait for the red square before using the toolbar again.
+Trở về phiên chính 6:42. Send chuyển xám, sáu biểu tượng mờ và vòng chờ ở máy quay. Queue đổi trước, Step 1 trống lại, sau đó ô đỏ mới xuất hiện.
+
+Controls during live video|5|30–32|toolbar|Why are some items gray?|One session at a time|Audio and photo disabled|Video Start disabled|Video Stop available
+Reopen the command menu while video is active.
+Audio commands, Photo Collect and all three video starts are gray.
+Video Stop remains available, along with Camera Toggle and Log File Upload.
+Sam leaves the stream running and opens Log.
+So sánh menu trước và trong khi phát. Giữ ô đỏ khi đổi tab. Chưa dừng cho tới sau Files.
+
+The phone’s activity history|6|6, 19, 33 + Vu|history|What changed on the phone?|Device history|New location reported|Command sent|Configuration updated
+The Log tab keeps a history of activity for this device.
+When Kelly’s phone reports a new location, Log records the update.
+When Sam sends a command, the request also appears here.
+Log also records changes to the phone’s configuration.
+Read the timestamps to see what happened first.
+Use Command Queue to check the status of a particular request.
+Log là lịch sử hoạt động của từng thiết bị. Minh họa một buổi sáng khác của Kelly. Lúc 8:10 máy báo vị trí mới, 8:12 Sam gửi lệnh, 8:15 cấu hình được cập nhật. Cho ghim, mũi tên và thanh chỉnh lần lượt sáng theo lời đọc. Đây là mô tả sự kiện minh họa theo Vu, không phải nhãn Type hay nội dung Description nguyên văn. Quay lại phiên chính sau ví dụ.
+
+Read a Log entry|6|6, 19, 38|log|What did the phone receive?|Read the columns|Direction • Type|Created • Description|Search • Pause • Resume
+To investigate an event, start with the messages to and from this phone.
+Direction shows which way a message traveled, and Type identifies the event.
+Read Created for the time and Description for the request ID.
+Some request rows leave Direction and Type blank.
+Use Pause to hold the view, then Resume to follow new events.
+Dừng cập nhật để đọc ví dụ Audio 700 lúc 6:28:11. Tô StartOnlyAudio 0 trong Description, rồi bật Resume. Dòng IP kế tiếp là thông tin riêng.
+
+Trace the video request|6|33|log|Which entries match 701?|Read upward|6:42:15 • Server • 701|6:42:09 • Push received|6:42:08 • Requested • 701
+Search for the video request ID from Command Queue.
+Start at the bottom with the request at six forty-two and eight seconds.
+The phone picked up the push message one second later.
+At fifteen seconds, match the same ID on the server entry.
+Open Collects to see whether a picture arrives.
+Đọc từ dưới lên. Nối Requested — StartOnlyVideo 0 và Server - Start Video (Stream Only) bằng ID 701. Không đọc số 0 như thời lượng. Bỏ qua Ping và vị trí xen kẽ.
+
+Find one incoming SMS|6|7|table|Where did the message go?|Narrow the search|Type • SMS|Direction • Incoming|Date Range • Dec 18
+For an incoming text, open Filter and choose SMS.
+Set Direction to Incoming and select the start and end dates.
+Type can include more than one event type.
+Check the filter count and look for the matching message.
+Mở nhánh ví dụ riêng. Tô SMS, Incoming và hai đầu ngày 18/12. Hiện kết quả SMS received from device lúc 10:08:41 AM.
+
+Recover missing results|6|7–8|table|Still no matching rows?|Check Status|Active • Archived|Clear • Both statuses|Clear All • Clear Filters
+With archive access, Status initially shows Active.
+Choose Archived to isolate archived entries, or clear Status to show both.
+Clear All removes the filter conditions.
+On an empty result, try Clear Filters.
+An empty table hides pagination and disables Export.
+Đổi Active sang Archived rồi Clear trong nhóm Status. Thu gọn bảng về No results found và phân biệt Clear All với Clear Filters.
+
+Archive and restore logs|6|8|table|Can I reverse an archive?|Keep the original|2 selected • 1 changes|Undo or Restore|Archive Records required
+Archive keeps the original log content.
+Use a row menu for one entry or select several for a bulk action.
+If one of two selected rows is already archived, only one changes.
+Check the counts, then use Undo while it is visible.
+Later, filter for archived rows and choose Restore.
+Dùng hai dòng SMS, một dòng xám nghiêng. Hiện số thay đổi và bỏ qua trước khi xác nhận. Người thiếu quyền Archive Records không xem được dòng lưu trữ. Audit Trails ghi thay đổi cuối.
+
+Export the right log rows|6|6, 8, 27|log|Why do exports differ?|Check the scope|Internal • Check filters|Sanitized • No archived rows|Export ≠ Log File Upload
+Use the download arrow to export the current log.
+Internal exports may include archived rows when permissions and filters allow.
+Sanitized exports always exclude those rows.
+Check whether the exported file includes Status.
+Cho hai tệp xuất với số hàng minh họa khác nhau. Nối về bộ lọc và quyền, sau đó trở lại phiên video đang phát.
+
+Wait for the live picture|7|9, 34|video|Can Sam see the gate?|Wait for the picture|Live badge|Black player • Wait|Picture arrives
+Open Collects and find the Live tile above the dated groups.
+The player can stay black for a moment.
+There it is! Sam can see the sign swinging from one bolt.
+The muted speaker describes player sound, not an audio stop command.
+Hiện Live trước, giữ khung đen một nhịp rồi mới cho biển báo đung đưa. Sam gật đầu khi có hình. Giữ ô đỏ trên toolbar.
+
+Recognize media types|7|9, 20, 34|media|Two items at 3:57 AM?|Read the thumbnail|Photo • Still image|Video • Play on picture|Audio • Waveform
+In Grid, group the captures by date and read each time.
+Two items can share the same minute.
+A still image and a video thumbnail with Play represent different media.
+A waveform with Play identifies audio.
+Live marks a stream, while SOS identifies an emergency context.
+Dùng nhóm cũ 18/12 và 16/12, tách khỏi phiên Live. So sánh ảnh và video cùng 3:57 AM. Không gắn SOS cho phiên mẫu.
+
+Find a saved capture|7|10|table|Which entry is the video?|Switch Grid to List|Search • Date Range|Created • Type • Address|5 / 10 / 25 / 50 per page
+Use Grid when you remember the picture.
+Switch to List to compare creation time, device, type and address.
+Search by keyword and narrow the date range when available.
+The first close action clears your keyword, and the next closes the empty bar.
+List remembers your page size.
+Phóng kính lúp, nút List và Clear Date. Chọn dòng Video 3:57 AM tại West Gate. Không thêm tab Map riêng cho Smartphone vì PDF chưa xác nhận.
+
+Inspect a saved video|7|11|gate|Where was this recorded?|Check Info|Video • 3:57 AM|West Gate • Capture address|Remarks • Saved comments
+Open the earlier video and press Play.
+In Info, check the phone, creation time and capture address.
+The phone’s current marker can move away from the recording location.
+Use Remarks for comments about this capture.
+Some deployments still show Add Note.
+Tách khung video cũ khỏi Live. Đặt ghim bản ghi và ghim hiện tại khác nhau khi có vị trí. Remarks giữ nhận xét cũ, mục Notes chung vẫn giữ tên.
+
+Locate a missing recording|7|12|map|Where did it go?|Check the destination|Config › Files & Transfer|Collects Location|Original project or subsite
+First, check whether the selected mode included recording.
+Then inspect Collects Location under Files and Transfer in Config.
+This read-only destination reaches the phone at sign-in.
+Without sign-in, the original project or subsite receives the media.
+The original destination also applies if access is lost or the target becomes inactive.
+Soi trường chỉ đọc từ bản web và app 4.6.x. Minh họa quay về nơi gốc. Mục thêm thẳng vào project có thể hiển thị Created By thay cho Device Name.
+
+Download selected captures|7|12, 34|files|Need a protected copy?|Review download options|One or more captures|SHA-256 Hashing • Encryption|Zip Password if encrypted
+Select one or more captures and review the download options.
+Your workspace may enable hashing and encryption by default.
+If encryption stays on, set a password for the ZIP archive.
+Minh họa hộp thoại, không hiện mật khẩu. Share Live Link, Download và Delete có thể xuất hiện tùy lựa chọn. Không dựng kết quả chia sẻ hoặc xóa.
+
+Read the Files tab|8|13, 21, 35|files|Did this stream create them?|Two files, two views|Uploaded Today • 2 cards|Gate.txt • Gate.zip|3:57 AM precedes 6:42 AM
+Open Files while the red square is still visible.
+The two cards and the two rows describe the same two uploads.
+Read the full names and Date Added in the table.
+Both files arrived before the video session began.
+A faded ZIP row with a blue ring means the upload is still running.
+Từ khung xám tải dữ liệu sang hai thẻ rồi hai dòng. Nối từng thẻ với đúng tên, để ZIP đang tải. Không gán chức năng tải từ web cho mũi tên lên.
+
+Find files by name or tag|8|14|table|Which search should I use?|Search within Files|Search by files name or tag|Tags • + Field|Filter • Documents
+Use the search box inside Files to search this phone.
+The plus sign in Tags adds a tag.
+Select multiple rows to tag them together, or remove a tag from one file.
+Search for Field to find the tagged file again.
+Filter by Audio, Documents, Images or Videos.
+Làm mờ tìm kiếm toàn cục. Thêm thẻ Field vào TXT minh họa, rồi tìm lại. Dấu cộng thuộc Tags, không phải thêm tệp.
+
+Check file retention|8|14|table|When is a purge due?|Read both dates|Type • Size|Date Added|Purge Date • Retention
+Type identifies the format, and Size shows how much space the file uses.
+Date Added tells you when the file arrived.
+For an active phone, Purge Date is blank.
+For archived or inactive phones with retention, add the retention period to Date Added.
+Đặt hai dòng minh họa cạnh nhau. Giữ ô Purge Date trống ở máy Active. Không tự đặt thời hạn lưu cho workspace.
+
+Open and edit file details|8|15|files|Can I edit this file?|Check file permissions|Edit Details|Name • Description • Location|Evidence • No editing
+Expand a file row to see its details.
+When permitted, use Edit Details to update the name, description or location.
+Choose No Location, Current Location or Custom Location.
+For a custom location, enter an address or coordinates.
+Evidence files from the app cannot be edited.
+Cho dòng TXT mở rộng với No Location và No Description. Khi có quyền, Add Location mở Edit Details. Chỉ hiện ghim nếu có tọa độ.
+
+Which copy will change?|8|5, 15, 27|files|Web or phone?|Choose the right copy|Download • Copy|Delete • Web list|Delete Files from Device
+Download gives Sam a copy of the file.
+Delete here affects the web file.
+To work with files on the phone, use the separate Delete Files from Device command.
+For this walkthrough, leave both copies in place.
+Dùng hai biểu tượng tệp, một ở web và một ở điện thoại. Dừng trước thao tác xóa. Quay lại Collects, ô đỏ vẫn hiện.
+
+21|8|28–29, 36–37, 44|toolbar|Which session should end?|Stop Video|Collects • Third icon|Stop Video → Wait|Camera icon returns
+In Collects, hover over the red square one place left of tracking.
+Check that the tooltip says Stop Video, then click once.
+This sends the Video Stop command.
+Wait for the camera icon and the message that the stream has stopped.
+Giữ hình lúc nhấn, làm mờ nhóm nút và quay vòng chờ trên ô đỏ. Sau đó hiện Stream has been stopped. Không bấm Stop Live Tracking.
+
+Verify Start and Stop|8|37, 40|queue|Did both commands finish?|Two requests, two IDs|702 • Video Stop|701 • Video Start|Both Processed
+Return to Command Queue and find both processed entries.
+Start has ID seven hundred and one.
+Stop has a separate ID, seven hundred and two.
+A Play icon after a refresh does not prove the video was saved.
+Choose Stream and Record when you need both outcomes.
+Hiện Video Stop lúc 6:42:56 AM ở trên Video Start lúc 6:42:08 AM. Sau khi tải lại, Live biến mất. Không mô phỏng phát lại từ phiên Stream Only.
+
+Four tabs, four questions|8|1, 22, 35–39|gate|Where should I look?|Follow the evidence|Command • What did I send?|Log • What happened?|Collects • Media / Files • Uploads
+Use Command to see what you sent and track its status.
+Read Log to follow the messages.
+Open Collects for live or saved media.
+Check Files for uploads from the phone.
+Kelly and Sam have seen the loose sign and confirmed the stream has ended.
+Kết một lần với Kelly và Sam, logo gốc và sáu nhịp Send, Queue, Log, Collects, Files, Stop. Giữ thẻ kết ba giây.
