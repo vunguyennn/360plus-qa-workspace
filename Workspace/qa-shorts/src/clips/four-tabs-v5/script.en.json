@@ -1,0 +1,709 @@
+{
+  "voice": "en-US-AvaMultilingualNeural",
+  "rate": "+10%",
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "Why is the sign moving?",
+      "pre": 0.5,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Kelly spots a loose sign at Gate Three."
+        },
+        {
+          "text": "Sam needs to see how far the sign swings in the wind."
+        },
+        {
+          "text": "In 360° Plus, Sam opens Manage, chooses Devices and selects Kelly’s phone."
+        },
+        {
+          "text": "Let’s follow that one check through four tabs."
+        }
+      ],
+      "meta": {
+        "tab": "Intro",
+        "question": "Biển báo ở cổng số 3 có sắp rơi không?",
+        "source": "1, 22",
+        "commands": [],
+        "note": "Kelly chỉ chiếc bu lông. Đặt ảnh tĩnh cạnh cảnh biển đung đưa. Sam mở Manage › Devices › Kelly’s Smartphone. Giữ tên máy xuyên suốt."
+      }
+    },
+    {
+      "id": "s2",
+      "title": "Choose the result first",
+      "pre": 0.35,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "A command asks the phone to do something."
+        },
+        {
+          "text": "For one picture, Sam could use Photo Collect."
+        },
+        {
+          "text": "Audio would let him hear the rattling."
+        },
+        {
+          "text": "Video lets him see the sign swing, so he chooses video."
+        }
+      ],
+      "meta": {
+        "tab": "Command",
+        "question": "Sam cần ảnh, âm thanh hay video?",
+        "source": "2–3, 23, 25–28",
+        "commands": [
+          "Photo - Collect"
+        ],
+        "note": "Chỉ Photo - Collect và nút Take Photo, cho nghe tiếng lạch cạch minh họa rồi chuyển sang hình chuyển động. Chưa gửi lệnh nào."
+      }
+    },
+    {
+      "id": "s3",
+      "title": "Where will the upload go?",
+      "pre": 0.35,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Audio Start and Video Start offer the same three modes."
+        },
+        {
+          "text": "Record Only saves a recording without streaming it live."
+        },
+        {
+          "text": "After you stop, the app uploads a file to Files."
+        },
+        {
+          "text": "Stream Only lets you watch or listen as it happens."
+        },
+        {
+          "text": "After you stop, the app uploads a media item to Collects."
+        },
+        {
+          "text": "Stream and Record does both, so each tab gets an upload."
+        },
+        {
+          "text": "Use Audio Stop to end an audio session."
+        },
+        {
+          "text": "Sam chooses Video Start, Stream Only, because he needs a live view."
+        }
+      ],
+      "meta": {
+        "tab": "Command",
+        "question": "Sau khi dừng, kết quả nằm ở đâu?",
+        "source": "3, 25, 28 + Vu",
+        "commands": [
+          "Audio Start (Record Only)",
+          "Audio Start (Stream Only)",
+          "Audio Start (Stream and Record)",
+          "Audio Stop",
+          "Video Start (Record Only)",
+          "Video Start (Stream Only)",
+          "Video Start (Stream and Record)"
+        ],
+        "note": "Tô từng dòng của bảng sau khi dừng. Cho một biểu tượng đi đến Files, một đến Collects rồi tách đôi. Giữ nhánh Stream Only để theo dõi tình huống chính. Các chế độ khác chỉ là ví dụ."
+      }
+    },
+    {
+      "id": "s4",
+      "title": "One request, two places to watch",
+      "pre": 0.35,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Sam checks the phone name and clicks Send once."
+        },
+        {
+          "text": "Watch the video camera on the toolbar above the tabs."
+        },
+        {
+          "text": "A ring around it means the request is pending."
+        },
+        {
+          "text": "Each command Sam sends gets its own entry in Command Queue."
+        },
+        {
+          "text": "Look for the new row below the command form."
+        },
+        {
+          "text": "It shows Video Start, the time and request ID seven hundred and one."
+        },
+        {
+          "text": "That number lets Sam follow this exact request."
+        }
+      ],
+      "meta": {
+        "tab": "Command",
+        "question": "Bấm Send xong, làm sao biết hệ thống đã nhận yêu cầu?",
+        "source": "2, 4, 23, 30–31",
+        "commands": [],
+        "note": "Cùng một khung có Step 1, toolbar và Command Queue. Khi bấm Send, nút mờ đi, vòng chờ ở icon 3 và dòng mới 701 lúc 6:42:08 AM lần lượt xuất hiện. Giữ nguyên các dòng cũ để người xem thấy dòng nào vừa thêm."
+      }
+    },
+    {
+      "id": "s5",
+      "title": "Why the camera changes later",
+      "pre": 0.35,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Yellow Queued means the request is waiting."
+        },
+        {
+          "text": "On Kelly’s iPhone, the app needs to be open in the foreground."
+        },
+        {
+          "text": "An Android phone can process a command in the background."
+        },
+        {
+          "text": "The same row turns green when the command is processed."
+        },
+        {
+          "text": "The toolbar can take a few more seconds to catch up."
+        },
+        {
+          "text": "Wait for the red square instead of sending the command again."
+        }
+      ],
+      "meta": {
+        "tab": "Command",
+        "question": "Vì sao đã Processed mà máy quay vẫn còn vòng chờ?",
+        "source": "4, 24, 31–32",
+        "commands": [],
+        "note": "Kelly mở ứng dụng. Trong hàng 701, Queued đổi sang Processed trước khi vòng chờ chuyển thành ô đỏ Stop Video. Không thêm hàng thứ hai. Chỉ xác nhận có hình khi người xem thực sự thấy hình."
+      }
+    },
+    {
+      "id": "s6",
+      "title": "What the shortcuts control",
+      "pre": 0.35,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "The toolbar and the Command tab control the same phone."
+        },
+        {
+          "text": "The first three shortcuts are Take Photo, Start Audio and Start Video."
+        },
+        {
+          "text": "During this video, the photo and audio controls turn gray."
+        },
+        {
+          "text": "The third shortcut now stops the video."
+        },
+        {
+          "text": "Next come Live Tracking, Vibrate, Toggle Camera and Quick Actions."
+        },
+        {
+          "text": "Toggle Camera switches cameras, while Vibrate asks the phone to buzz."
+        },
+        {
+          "text": "Kelly can confirm whether she felt it."
+        }
+      ],
+      "meta": {
+        "tab": "Command",
+        "question": "Tại sao các nút trên thanh công cụ thay đổi?",
+        "source": "3, 23, 30–32 + Vu",
+        "commands": [
+          "Camera - Toggle",
+          "Vibrate"
+        ],
+        "note": "Dùng đúng bảy icon v4, chuyển từ trạng thái trước sang trong phiên. Nhấn mạnh camera trước và sau bằng hai góc nhìn. Rung là ví dụ riêng, không suy ra rung thật từ Processed."
+      }
+    },
+    {
+      "id": "s7",
+      "title": "A pin or a moving route?",
+      "pre": 0.35,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Suppose Sam also needs to know where Kelly is."
+        },
+        {
+          "text": "Get Last Known Position returns one location, so check its timestamp."
+        },
+        {
+          "text": "Live Tracking Start requests repeated updates over a chosen period."
+        },
+        {
+          "text": "Live Tracking Stop ends those updates."
+        },
+        {
+          "text": "The crosshair controls tracking, even when video is running."
+        }
+      ],
+      "meta": {
+        "tab": "Command",
+        "question": "Lấy một vị trí khác theo dõi liên tục thế nào?",
+        "source": "26, 29, 42–43",
+        "commands": [
+          "Get Last Known Position",
+          "Live Tracking - Start",
+          "Live Tracking - Stop"
+        ],
+        "note": "Minh họa một ghim cũ và chuỗi ghim di chuyển. Tô vị trí 4, hiện Stop Live Tracking rồi chỉ sang ô đỏ ở vị trí 3. Đây là so sánh chức năng, không gửi thêm lệnh."
+      }
+    },
+    {
+      "id": "s8",
+      "title": "Screen controls and emergencies",
+      "pre": 0.35,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Other commands depend on your permissions and the phone."
+        },
+        {
+          "text": "Boss Mode covers the app screen, and the Black option shows a black screen."
+        },
+        {
+          "text": "Cancel SOS requests an end to a specific emergency event."
+        }
+      ],
+      "meta": {
+        "tab": "Command",
+        "question": "Khi nào cần kiểm tra màn hình và sự kiện SOS?",
+        "source": "5, 25–27, 41–44",
+        "commands": [
+          "Boss Mode (Black) - Enable",
+          "Boss Mode - Enable",
+          "Cancel SOS"
+        ],
+        "note": "Hiện hai biến thể Boss Mode và cảnh báo kiểm tra đúng sự kiện trước khi yêu cầu hủy SOS. Chỉ giới thiệu bằng tình huống riêng."
+      }
+    },
+    {
+      "id": "s9",
+      "title": "A file or the whole device?",
+      "pre": 0.35,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Log File Upload asks the phone to send a diagnostic file."
+        },
+        {
+          "text": "Delete Files from Device targets selected files on the phone."
+        },
+        {
+          "text": "Unregister disconnects the app from the system."
+        },
+        {
+          "text": "Remote Wipe also permanently removes collected data from the phone."
+        },
+        {
+          "text": "Always confirm the device and the consequences before acting."
+        }
+      ],
+      "meta": {
+        "tab": "Command",
+        "question": "Muốn lấy nhật ký hay thay đổi dữ liệu trên máy?",
+        "source": "5, 27, 43",
+        "commands": [
+          "Delete Files from Device",
+          "Log File Upload",
+          "Remote Wipe",
+          "Unregister"
+        ],
+        "note": "So sánh phạm vi tác động trên một tệp và toàn bộ dữ liệu đã thu. Sam dừng trước cảnh báo. Không tạo yêu cầu giả trong Queue và không thực hiện thao tác nhạy cảm."
+      }
+    },
+    {
+      "id": "s10",
+      "title": "Stop is a second request",
+      "pre": 0.35,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Once Sam has seen enough, he hovers over the red square."
+        },
+        {
+          "text": "The tooltip says Stop Video."
+        },
+        {
+          "text": "He clicks once and waits for the camera icon to return."
+        },
+        {
+          "text": "Now Command Queue has a separate Video Stop row with ID seven hundred and two."
+        },
+        {
+          "text": "That’s why one session has two IDs, one for each command."
+        }
+      ],
+      "meta": {
+        "tab": "Command",
+        "question": "Vì sao một phiên video lại có hai ID?",
+        "source": "23, 36–37",
+        "commands": [
+          "Video Stop"
+        ],
+        "note": "Giữ tab Command. Hiện vòng chờ trên ô đỏ rồi máy quay trở lại. Hàng 702 lúc 6:42:56 AM nằm trên hàng 701. Hai hàng Processed. Từ đây không chuyển lại Command."
+      }
+    },
+    {
+      "id": "s11",
+      "title": "The phone’s activity history",
+      "pre": 0.35,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Imagine taking over Sam’s shift a minute later."
+        },
+        {
+          "text": "Log gives you a timeline of activity for this phone."
+        },
+        {
+          "text": "At six forty, the phone reported a new location."
+        },
+        {
+          "text": "A minute later, someone updated its configuration."
+        },
+        {
+          "text": "Then Sam sent the video command."
+        },
+        {
+          "text": "Use the timestamps to see which event happened first."
+        }
+      ],
+      "meta": {
+        "tab": "Log",
+        "question": "Nếu đến ca sau, làm sao biết điều gì đã xảy ra?",
+        "source": "6, 19, 33 + Vu",
+        "commands": [],
+        "note": "Dùng một dòng thời gian minh họa cùng máy. 6:40 ghim vị trí, 6:41 thay đổi cấu hình, 6:42 gửi lệnh. Đây là ví dụ, không giả định tên Type hoặc nguyên văn Description."
+      }
+    },
+    {
+      "id": "s12",
+      "title": "Follow one request",
+      "pre": 0.35,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "One request can leave several entries in Log."
+        },
+        {
+          "text": "Read Created for the time and Description for what happened."
+        },
+        {
+          "text": "Here is Sam’s request, followed by the phone picking up the message."
+        },
+        {
+          "text": "The server entry carries the same request ID, seven hundred and one."
+        },
+        {
+          "text": "Those entries explain the sequence, even if other events appear in between."
+        }
+      ],
+      "meta": {
+        "tab": "Log",
+        "question": "Vì sao nhiều dòng có thể liên quan đến một lệnh?",
+        "source": "6, 33",
+        "commands": [],
+        "note": "Giữ tab Log. Đọc từ dưới lên tại 6:42:08, 6:42:09 và 6:42:15. Nối 701 ở dòng yêu cầu và dòng máy chủ, không gắn ID giả cho dòng nhận push. Phân biệt lịch sử trao đổi với hình thực tế."
+      }
+    },
+    {
+      "id": "s13",
+      "title": "Archive without losing history",
+      "pre": 0.35,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Sam has finished reviewing the earlier location update."
+        },
+        {
+          "text": "He can choose Archive from that entry’s menu."
+        },
+        {
+          "text": "Archive keeps the original content and moves the entry out of the active history."
+        },
+        {
+          "text": "Someone with the right permission can still review it and choose Restore."
+        }
+      ],
+      "meta": {
+        "tab": "Log",
+        "question": "Muốn cất một dòng cũ mà vẫn giữ nội dung thì sao?",
+        "source": "8",
+        "commands": [],
+        "note": "Minh họa một dòng lịch sử cũ. Menu dòng → Archive → dòng đã lưu trữ màu xám nghiêng → Restore. Không xóa sự kiện và không thay đổi trạng thái của lệnh."
+      }
+    },
+    {
+      "id": "s14",
+      "title": "Photo, Video and Audio",
+      "pre": 0.35,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Collects is where Sam can see or hear what the phone captured."
+        },
+        {
+          "text": "A Photo freezes the loose bolt in one frame."
+        },
+        {
+          "text": "A Video shows the sign swinging back and forth."
+        },
+        {
+          "text": "An Audio clip lets him hear the metal rattling."
+        },
+        {
+          "text": "The time on each item helps him match it to the right moment."
+        }
+      ],
+      "meta": {
+        "tab": "Collects",
+        "question": "Nhìn vào hình thu nhỏ, làm sao nhận ra nội dung?",
+        "source": "9–11, 20",
+        "commands": [],
+        "note": "Ba ví dụ riêng ở Gate 3. Cho ảnh tĩnh, video có nút Play và âm thanh có sóng âm. Không gán cả ba cho cùng lệnh 701."
+      }
+    },
+    {
+      "id": "s15",
+      "title": "Live and SOS",
+      "pre": 0.35,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Here’s what Sam saw in Collects while the stream was running."
+        },
+        {
+          "text": "The Live badge appeared first, and the picture followed a moment later."
+        },
+        {
+          "text": "An SOS badge tells a different part of the story."
+        },
+        {
+          "text": "It marks content linked to an emergency, like a clip captured during an SOS."
+        },
+        {
+          "text": "Kelly’s loose sign was a routine check, so her example has no SOS badge."
+        }
+      ],
+      "meta": {
+        "tab": "Collects",
+        "question": "Đang xem trực tiếp hay đang xem nội dung của một sự kiện khẩn cấp?",
+        "source": "9, 34–37 + Vu",
+        "commands": [],
+        "note": "Hồi tưởng trong Collects. Hiện Live → khung đen → hình chuyển động. Sau đó dùng ví dụ SOS riêng biệt, không kích hoạt SOS. Photo, Video, Audio mô tả nội dung. Live và SOS cho biết trạng thái hoặc bối cảnh."
+      }
+    },
+    {
+      "id": "s16",
+      "title": "What can I do with a live item?",
+      "pre": 0.35,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Sam wants a colleague to see the same view."
+        },
+        {
+          "text": "He can use Share Live Link while the stream is live."
+        },
+        {
+          "text": "Download and Delete are unavailable for a live item."
+        },
+        {
+          "text": "After the stream ends, the app uploads a collect for this Stream Only session."
+        },
+        {
+          "text": "A saved item can offer Download or Delete when permissions allow."
+        }
+      ],
+      "meta": {
+        "tab": "Collects",
+        "question": "Vì sao Live không có Download hoặc Delete?",
+        "source": "Vu · ảnh 1",
+        "commands": [],
+        "note": "Đặt hai menu cạnh nhau. Live chỉ minh họa Share Live Link. Mục đã lưu có thể có Share Live Link, Download, Delete như ảnh 1. Không minh họa bấm xóa hoặc khẳng định đã phát lại chỉ vì có nút Play."
+      }
+    },
+    {
+      "id": "s17",
+      "title": "Who should see the link?",
+      "pre": 0.35,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Sam opens Share Live Link for the video of the sign."
+        },
+        {
+          "text": "Under Recipients, he can use a phone number, email address, user or group."
+        },
+        {
+          "text": "He adds Alex from the maintenance team."
+        },
+        {
+          "text": "Include Map lets him add the location when it helps the recipient."
+        }
+      ],
+      "meta": {
+        "tab": "Collects",
+        "question": "Chia sẻ cho ai và có cần gửi kèm bản đồ không?",
+        "source": "Vu · ảnh 1–2",
+        "commands": [],
+        "note": "Giữ tên Share Live Link ngay cả khi mở từ mục đã lưu. Recipients có Mobile Number, Email Address và User or AD Group. Dùng người nhận minh họa Alex. Chỉ bật Include Map nếu cần chia sẻ vị trí."
+      }
+    },
+    {
+      "id": "s18",
+      "title": "Who else could open it?",
+      "pre": 0.35,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Sam chose Alex to receive the link."
+        },
+        {
+          "text": "But who can open it if Alex forwards it?"
+        },
+        {
+          "text": "In Permissions, the first option lets anyone with the link view the video."
+        },
+        {
+          "text": "Sam chooses the second option, so viewers also need a PIN."
+        },
+        {
+          "text": "He sets the link to expire in thirty hours for this example."
+        },
+        {
+          "text": "He checks the video in Preview before choosing Share."
+        },
+        {
+          "text": "With Include Map on, Alex can see the map below the player."
+        }
+      ],
+      "meta": {
+        "tab": "Collects",
+        "question": "Chọn người nhận có đồng nghĩa với giới hạn người xem không?",
+        "source": "Vu · ảnh 3–5",
+        "commands": [],
+        "note": "Tô lần lượt Anyone with the live link và Only people with the PIN. Hiện 30 Hours là ví dụ có thể đổi, không phải mặc định. Chuyển Preview rồi minh họa màn người xem bằng sơ đồ cổng tự vẽ. Không hiện mã thật, gửi thật hay dùng ảnh bản đồ vệ tinh."
+      }
+    },
+    {
+      "id": "s19",
+      "title": "Which uploads belong here?",
+      "pre": 0.35,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Files lists uploads from this phone."
+        },
+        {
+          "text": "Sam sees a text file and a ZIP archive from earlier that morning."
+        },
+        {
+          "text": "Both arrived before the video started."
+        },
+        {
+          "text": "His Stream Only session produced a collect, so no new file appeared here."
+        },
+        {
+          "text": "With Record Only, he would get just a file here after stopping."
+        },
+        {
+          "text": "With Stream and Record, he would get both a file and a collect."
+        }
+      ],
+      "meta": {
+        "tab": "Files",
+        "question": "Tại sao có Video trong Collects mà Files không có tệp mới?",
+        "source": "12–13, 21, 35 + Vu",
+        "commands": [],
+        "note": "Hai thẻ Uploaded Today nối với đúng hai dòng Gate.txt và Gate.zip lúc 3:57 AM. Đặt cạnh mốc 6:42 AM. Không gán hai tệp cũ cho Video Start hoặc Log File Upload."
+      }
+    },
+    {
+      "id": "s20",
+      "title": "Check the file before using it",
+      "pre": 0.35,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Suppose maintenance asks for the diagnostic file."
+        },
+        {
+          "text": "Sam checks the full filename, Type, Size and Date Added."
+        },
+        {
+          "text": "The faded ZIP row and blue ring mean that upload is still in progress."
+        },
+        {
+          "text": "He waits for it to finish before checking the details."
+        },
+        {
+          "text": "A file can have a description or location, but some uploads have neither."
+        }
+      ],
+      "meta": {
+        "tab": "Files",
+        "question": "Tệp đã tải lên xong chưa và đây có đúng bản cần dùng không?",
+        "source": "13–15",
+        "commands": [],
+        "note": "Hiện yêu cầu minh họa riêng. Tô tên đầy đủ, định dạng, kích thước và thời điểm. Zoom vòng tiến trình, mở thông tin tệp khi đã xong. No Location hoặc No Description không tự chứng minh tải lên thất bại."
+      }
+    },
+    {
+      "id": "s21",
+      "title": "Which copy would change?",
+      "pre": 0.35,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Download gives Sam a copy to work with."
+        },
+        {
+          "text": "When allowed, Edit Details changes the name, description or location."
+        },
+        {
+          "text": "Evidence files from the app cannot be edited."
+        },
+        {
+          "text": "Delete here applies to the web file."
+        },
+        {
+          "text": "Removing a file from the phone requires a separate device command."
+        }
+      ],
+      "meta": {
+        "tab": "Files",
+        "question": "Tải về, sửa thông tin và xóa sẽ tác động đến bản nào?",
+        "source": "5, 15",
+        "commands": [],
+        "note": "So sánh ba bản bằng biểu tượng điện thoại, web và máy tính của Sam. Dừng trước Delete. Giữ nguyên tab Files và chỉ nhắc tên Delete Files from Device trên thẻ đối chiếu."
+      }
+    },
+    {
+      "id": "s22",
+      "title": "Four questions to remember",
+      "pre": 0.35,
+      "post": 3.5,
+      "cues": [
+        {
+          "text": "Use Command to ask the phone to do something."
+        },
+        {
+          "text": "Read Log to understand what happened and when."
+        },
+        {
+          "text": "Open Collects to watch, listen or share."
+        },
+        {
+          "text": "Go to Files for uploads from the phone."
+        }
+      ],
+      "meta": {
+        "tab": "Recap",
+        "question": "Lần sau cần mở tab nào?",
+        "source": "1, 22 + Vu",
+        "commands": [],
+        "note": "Hiện bốn biểu tượng cùng bốn câu hỏi ngắn theo lời đọc. Kelly và Sam gật đầu. Giữ logo ba giây."
+      }
+    }
+  ]
+}

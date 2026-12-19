@@ -36,3 +36,8 @@ Vu explicitly requested the full export after edits. Four contiguous tab section
 ## V4 delivered
 - Reports/360Plus_Smartphone_Four_Tabs_Ava_Wide_Final_v4.mp4 (167814995 bytes, hash matches), .en.srt and .jpg. All 23316 frames decoded, 12:57.22, H.264 1080p30 TV BT.709 and AAC 48 kHz stereo. Integrated -17.4 LUFS, LRA 2.6 LU, peak -2.1 dBFS.
 - Reviewed 12 encoded frames. Waveform checks against the 7 shortcut cues, corrected queue cue and six distributed points had 0 ms measured offset. The additional quiet-onset checks also matched. Checked 287 captions and all 49 storyboard links. No uninterrupted viewing or listening. V3 remains available.
+
+## V5 | Beginner guide script for review
+- Script rewrite only. No new video, TTS, live actions or link sharing. Retain v4 character motion and toolbar art for production. Source is src/clips/four-tabs-v5/script.en.json. Run node flows/four-tabs-v5.mjs in Workspace/qa-shorts to rebuild flows/smartphone-four-tabs-v5.md and Reports/Smartphone_Four_Tabs_Script_v5.html.
+- 22 scenes, 115 English cues, estimate 7:57 based on v4 speech rate. Checked all 21 command labels, four contiguous sections, excluded utility topics, navigation targets. Use the five new reference images only for layout. Live has Share Live Link and no Download or Delete. Permissions and expiry are configurable. Demo names and drawn map only.
+- Next after review, build a new composition for these 22 scenes. Do not apply v4 scene numbers to v5. Preserve the mode destinations specified by Vu.
