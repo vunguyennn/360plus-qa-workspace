@@ -1,0 +1,201 @@
+{
+  "voice": "en-US-AvaMultilingualNeural",
+  "rate": "+10%",
+  "scenes": [
+    {
+      "id": "team",
+      "title": "Meet the team",
+      "pre": 0.5,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Kelly needs to show Sam a loose sign at the gate."
+        },
+        {
+          "text": "Can he see it live in 360° Plus?"
+        },
+        {
+          "text": "Under Manage, open Devices and select Kelly’s Smartphone."
+        },
+        {
+          "text": "Use Command to choose an action, or check the shortcuts above the tabs."
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "title": "Check the phone",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "First, check that Kelly has the app open on her iPhone."
+        },
+        {
+          "text": "If it’s in the background, the command stays queued."
+        },
+        {
+          "text": "On Android, the app can process commands in the background."
+        },
+        {
+          "text": "That can still take time."
+        }
+      ]
+    },
+    {
+      "id": "mode",
+      "title": "Choose a video mode",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Sam only needs a live view."
+        },
+        {
+          "text": "For playback alone, choose Record Only."
+        },
+        {
+          "text": "To watch now and save a copy, choose Stream and Record."
+        },
+        {
+          "text": "For this check, select Video Start, Stream Only."
+        },
+        {
+          "text": "Click Send once."
+        }
+      ]
+    },
+    {
+      "id": "queue",
+      "title": "Follow the request",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Watch the video camera while the request is queued."
+        },
+        {
+          "text": "In Command Queue, the same row turns green when it’s processed."
+        },
+        {
+          "text": "The ring can still be spinning, so don’t send it again."
+        },
+        {
+          "text": "Wait for the red square to replace the camera."
+        },
+        {
+          "text": "The video start options are now disabled."
+        }
+      ]
+    },
+    {
+      "id": "log",
+      "title": "Match the ID in Log",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Open Log and read from the oldest entry upward."
+        },
+        {
+          "text": "Find the request ID from Command Queue."
+        },
+        {
+          "text": "A push notification entry shows that the phone picked up the request."
+        },
+        {
+          "text": "Match the same ID on the server entry."
+        },
+        {
+          "text": "Now check the picture."
+        }
+      ]
+    },
+    {
+      "id": "collects",
+      "title": "Wait for the picture",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Open Collects and look for the Live badge."
+        },
+        {
+          "text": "The picture can take a moment to appear."
+        },
+        {
+          "text": "There it is! The sign is swinging from one bolt."
+        },
+        {
+          "text": "Now Sam can see what Kelly meant."
+        }
+      ]
+    },
+    {
+      "id": "files",
+      "title": "Check earlier uploads",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Open Files while the video is still running."
+        },
+        {
+          "text": "These two cards and the rows below show the same two uploads."
+        },
+        {
+          "text": "Check Date Added."
+        },
+        {
+          "text": "Both files arrived well before this stream began."
+        },
+        {
+          "text": "The red square is still there."
+        }
+      ]
+    },
+    {
+      "id": "stop",
+      "title": "Stop the video",
+      "pre": 0.3,
+      "post": 0.5,
+      "cues": [
+        {
+          "text": "Back in Collects, the crosshair controls location tracking."
+        },
+        {
+          "text": "Move one place left and hover over the red square."
+        },
+        {
+          "text": "When the tooltip says Stop Video, click once."
+        },
+        {
+          "text": "Wait for the camera icon to return."
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "title": "Verify both commands",
+      "pre": 0.3,
+      "post": 3,
+      "cues": [
+        {
+          "text": "Collects confirms that the stream has stopped."
+        },
+        {
+          "text": "Back in Command Queue, look for two processed commands."
+        },
+        {
+          "text": "Video Start and Video Stop each have their own ID."
+        },
+        {
+          "text": "A play button alone doesn’t confirm a saved recording."
+        },
+        {
+          "text": "For live video and playback, choose Stream and Record."
+        }
+      ]
+    }
+  ]
+}
