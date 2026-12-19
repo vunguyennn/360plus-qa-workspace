@@ -676,6 +676,31 @@
     ['Open Dashboards from the main menu and wait for the list to load', { visibleOnly: true, targets: [{ selector: 'a[data-testid="sidebar-item-link-_aware_dashboards-list"]', within: /^\/aware(?:\/|$)/, outside: /^\/aware\/dashboards-list\/?$/ }] }]
   ]);
 
+  // vu-interactive2-ah4 P2: single controls probed in findings.md (New Dashboard wizard Next, edit-mode widget overflow/settings, Collects row).
+  const vuInteractive2Ah4WizardNext = { path: '/aware/dashboards-list', visibleOnly: true, targets: [{ selector: 'button[data-testid="create-dashboard-step1-next-button"]' }] };
+  const vuInteractive2Ah4Steps = new Map([
+    ['Go to Layout', vuInteractive2Ah4WizardNext],
+    ['Next to Layout', vuInteractive2Ah4WizardNext],
+    ['Open the widget overflow menu', { visibleOnly: true, targets: [{
+      selector: 'button[data-testid^="interactive-dashboard-"][data-testid$="-more-actions-button"]',
+      within: interactiveDashboardRoute, firstVisible: true
+    }] }],
+    ['Open Widget Settings', { visibleOnly: true, targets: [
+      { selector: 'button[data-testid="interactive-dashboard-more-actions-widget-settings-button"]', within: interactiveDashboardRoute },
+      { selector: 'button[data-testid="interactive-dashboard-history-more-actions-button"]', within: interactiveDashboardRoute }
+    ] }],
+    ['Open a collect', { visibleOnly: true, targets: [{
+      selector: '[data-testid="latest-collects-row"]', within: interactiveDashboardRoute, firstVisible: true
+    }] }]
+  ]);
+  const vuInteractive2Ah4Cases = {
+    'Go to Layout': 'INTERACTIVE-DASHBOARDS-AUTO-001',
+    'Next to Layout': 'INTERACTIVE-DASHBOARDS-AUTO-004',
+    'Open the widget overflow menu': 'INTERACTIVE-DASHBOARDS-AUTO-024',
+    'Open Widget Settings': 'INTERACTIVE-DASHBOARDS-AUTO-026',
+    'Open a collect': 'INTERACTIVE-DASHBOARDS-AUTO-144'
+  };
+
   // Team list name cell observed in the probe; only the requested team is eligible.
   const teamDetailsBiFsSteps = new Map([
     ['Open the Team named Team Test.', { path: '/aware/manage/teams', visibleOnly: true,
@@ -1786,6 +1811,9 @@
     if (interactiveDashboardStep) return interactiveDashboardStep;
     const interactiveDashboardPass5Step = item?.id?.startsWith('INTERACTIVE-DASHBOARDS-AUTO-') && interactiveDashboardPass5Steps.get(instruction);
     if (interactiveDashboardPass5Step) return interactiveDashboardPass5Step;
+    const vuInteractive2Ah4Step = vuInteractive2Ah4Cases[instruction] === item?.id &&
+      (instruction !== 'Go to Layout' || index === 3) && vuInteractive2Ah4Steps.get(instruction);
+    if (vuInteractive2Ah4Step) return vuInteractive2Ah4Step;
     const interactiveDashboardWorkbookStep = item?.id?.startsWith('TC-INTERACTIVE-DASHBOARD-') && interactiveDashboardWorkbookSteps.get(instruction);
     if (interactiveDashboardWorkbookStep) return interactiveDashboardWorkbookStep;
     const interactiveDashboardPass3Step = item?.id?.startsWith('TC-INTERACTIVE-DASHBOARD-') && interactiveDashboardPass3Steps.get(instruction);
